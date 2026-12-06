@@ -54,7 +54,7 @@ describe('side-by-side comparison', () => {
   it('keeps the single-scenario headline when there is no B', () => {
     const single = render({ a: DEFAULT_FORM, b: null, active: 'a' }).text;
     expect(single).not.toContain('in scenario B than in scenario A');
-    expect(single).toContain('Projected balances at 55');
+    expect(single).toContain('Projected balances at 65');
   });
 
   it('says the same when B matches A', () => {

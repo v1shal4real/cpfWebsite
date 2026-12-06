@@ -71,11 +71,20 @@ describe('HeadlineRow', () => {
     const result = project(HDB);
     const html = renderToString(<HeadlineRow result={result} ruleSet={CURRENT_RULE_SET} />);
     const t = text(html);
-    expect(t).toContain('Projected balances at 55');
+    expect(t).toContain('Projected balances at 65');
+    expect(t).toContain(formatMoney(headlineFigures(result).total));
     expect(t).toContain('Retirement Account at 55');
+    expect(t).toMatch(/Part of the \$[\d,]+ held across all accounts at 55/);
     expect(t).toContain('Accrued interest owed if sold at 65');
     expect(t).toContain(formatMoney(headlineFigures(result).accruedInterest));
     expect(html.match(/target="_blank"/g)?.length).toBeGreaterThanOrEqual(2);
-    expect(t).toContain('Rules as at');
+    expect(t.match(/Rules as at/g)).toHaveLength(1);
+  });
+
+  it('shows a zero accrued interest as a sentence, not a tile', () => {
+    const t = text(renderToString(<HeadlineRow result={project(DEFAULT_FORM)} ruleSet={CURRENT_RULE_SET} />));
+    expect(t).not.toContain('Accrued interest owed');
+    expect(t).toContain('No CPF used for housing in this projection');
+    expect(t.match(/Rules as at/g)).toHaveLength(1);
   });
 });
