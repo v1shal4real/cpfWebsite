@@ -37,7 +37,7 @@ describe('landing on the projection page', () => {
     const { summary } = outcome.result;
     const total = (balances: Record<string, number>) =>
       Object.values(balances).reduce((a, b) => a + b, 0) / 100;
-    expect(text).toContain('Projected balances at 55');
+    expect(text).toContain('Projected balances at 65');
     expect(text).toContain(formatMoney(total(summary.atAge55!.balances)));
     expect(text).toContain(formatMoney(total(summary.atEnd.balances)));
   });

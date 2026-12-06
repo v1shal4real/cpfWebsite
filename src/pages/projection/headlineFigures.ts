@@ -33,6 +33,8 @@ export interface HeadlineFigures {
     year: number;
     basis: FigureBasis;
   } | null;
+  /** All four accounts in the projection's last month: the lead figure, matching the page title. */
+  total: number;
   /** From the projection's last month. Zero when no CPF was used for housing. */
   accruedInterest: number;
   refundable: number;
@@ -56,6 +58,7 @@ export function headlineFigures(result: ProjectionResult): HeadlineFigures {
             basis: summary.atAge55.retirementSumsBasis,
           }
         : null,
+    total: dollars(totalOf(summary.atEnd.balances)),
     accruedInterest: housing ? dollars(housing.accruedInterest) : 0,
     refundable: dollars(summary.atEnd.housingRefundable),
     usedCpfForHousing: (housing?.principalUsed ?? 0) > 0,
