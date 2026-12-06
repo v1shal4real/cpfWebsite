@@ -126,7 +126,7 @@ export function InfoTip({
         aria-label={`About ${label}`}
         className={cn(
           'inline-flex size-4 items-center justify-center rounded-full',
-          'border border-line-strong text-[0.625rem] font-semibold leading-none',
+          'border border-line-control text-[0.625rem] font-semibold leading-none',
           'text-ink-subtle transition-colors hover:border-ink-muted hover:text-ink',
         )}
       >

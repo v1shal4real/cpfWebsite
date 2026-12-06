@@ -42,7 +42,7 @@ export function Select({
   return (
     <div
       className={cn(
-        'relative flex h-9.5 items-center rounded-md border border-line-strong bg-surface',
+        'relative flex h-9.5 items-center rounded-md border border-line-control bg-surface',
         'transition-[border-color] duration-100',
         'focus-within:border-focus focus-within:outline-2 focus-within:outline-offset-[-1px] focus-within:outline-focus',
         'has-[select:disabled]:bg-surface-2 has-[select:disabled]:opacity-60',
