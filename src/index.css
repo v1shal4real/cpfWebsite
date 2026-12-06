@@ -41,6 +41,9 @@
   /* Lines */
   --line: #e2e1dc;
   --line-strong: #c8c6c0;
+  /* Control borders (WCAG 1.4.11, 3:1). Contrast: 3.50 on surface, 3.29 on
+     canvas, 3.13 on surface-2. */
+  --line-control: #898780;
 
   /* Interactive accent — a text/link hue, deliberately a different step from
      the Ordinary Account series blue so a link never reads as a data mark. */
@@ -99,6 +102,9 @@
 
   --line: #2f2f2c;
   --line-strong: #4a4945;
+  /* Control borders. Contrast: 3.52 on surface, 3.75 on canvas, 3.18 on
+     surface-2. */
+  --line-control: #72706a;
 
   --accent: #86b6ef;
   --accent-hover: #b7d3f6;
@@ -148,6 +154,7 @@
 
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-line-control: var(--line-control);
 
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);

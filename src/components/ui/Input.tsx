@@ -21,7 +21,7 @@ const CONTROL_BASE = cn(
 );
 
 const SHELL_BASE = cn(
-  'flex h-9.5 items-center gap-1.5 rounded-md border border-line-strong bg-surface px-3',
+  'flex h-9.5 items-center gap-1.5 rounded-md border border-line-control bg-surface px-3',
   'transition-[border-color,box-shadow] duration-100',
   'focus-within:border-focus focus-within:outline-2 focus-within:outline-offset-[-1px] focus-within:outline-focus',
   'has-[input:disabled]:bg-surface-2 has-[input:disabled]:opacity-60',

@@ -54,7 +54,7 @@ export function Switch({
             'pointer-events-none flex h-5 w-9 items-center rounded-full p-0.5',
             'transition-colors duration-150',
             'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus',
-            checked ? 'bg-surface-inverse' : 'bg-surface-3',
+            checked ? 'bg-surface-inverse' : 'bg-surface-3 ring-1 ring-inset ring-line-control',
           )}
         >
           <span
@@ -116,7 +116,7 @@ export function Checkbox({
             'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus',
             checked
               ? 'border-transparent bg-surface-inverse text-ink-inverse'
-              : 'border-line-strong bg-surface',
+              : 'border-line-control bg-surface',
           )}
         >
           {checked ? (

@@ -29,10 +29,22 @@ mapped into Tailwind with `@theme inline` so utilities resolve at runtime.
 | -------- | --------------------------------------------------------------------------- | --------------------------------------------------- |
 | Surfaces | `bg-canvas` `bg-surface` `bg-surface-2` `bg-surface-3` `bg-surface-inverse` | Page, cards, insets, pressed states, primary button |
 | Ink      | `text-ink` `text-ink-muted` `text-ink-subtle` `text-ink-inverse`            | Primary, secondary, caption/tick text               |
-| Lines    | `border-line` `border-line-strong`                                          | Dividers; input and raised-card borders             |
+| Lines    | `border-line` `border-line-strong` `border-line-control`                    | Dividers; raised-card edges; control borders        |
 | Accent   | `text-accent` `bg-accent-soft` `outline-focus`                              | Links, info callouts, focus ring                    |
 | Status   | `good` `warning` `serious` `critical` and `*-ink`                           | State only. Always with a glyph or label            |
 | Series   | `oa` `sa` `ma` `ra` `accrued` and `*-soft`                                  | Data only                                           |
+
+`line-control` is the only line token for a boundary that identifies a control
+(inputs, selects, checkboxes, the switch's off track, secondary buttons, the
+info tip). WCAG 1.4.11 asks 3:1 there:
+
+| `--line-control` | `surface` | `canvas` | `surface-2` |
+| ---------------- | --------- | -------- | ----------- |
+| Light `#898780`  | 3.50:1    | 3.29:1   | 3.13:1      |
+| Dark `#72706a`   | 3.52:1    | 3.75:1   | 3.18:1      |
+
+On `surface-3`, which a secondary button shows only while pressed, it is 2.85:1
+light and 2.79:1 dark. `line` and `line-strong` are decorative and exempt.
 
 In SVG and Recharts props, use the raw variables (`var(--series-oa)`) via
 `src/theme/series.ts` — never a hex value, never an index into an array.
