@@ -1,9 +1,9 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { projectDraft } from '@/engine/project';
-import { CURRENT_RULE_SET, source, type RuleSet, type SourceId } from '@/rules';
+import { CURRENT_RULE_SET, ruleSetById, source, type RuleSet, type SourceId } from '@/rules';
 import { AssumptionsPanel } from './AssumptionsPanel';
-import { assumptionGroup, layOutRows, ruleSetGroups } from './assumptions';
+import { assumptionGroup, layOutRows, ruleSetChanges, ruleSetGroups } from './assumptions';
 import { DEFAULT_FORM, toDraft, type FormValues } from './form';
 
 const project = (form: FormValues) => {
@@ -55,6 +55,40 @@ describe('rule-set groups', () => {
       label: 'Age 55 and below',
       value: '20% employee + 17% employer',
     });
+  });
+});
+
+describe('rule-set changes', () => {
+  const in2026 = ruleSetById('sg-cpf-2026-01')!;
+  const in2027 = ruleSetById('sg-cpf-2027-01')!;
+
+  it('lists nothing when nothing differs', () => {
+    expect(ruleSetChanges(in2026, in2026)).toEqual([]);
+  });
+
+  it('lists only differing rows, with the old value and the same sources', () => {
+    const full = ruleSetGroups(in2027);
+    for (const group of ruleSetChanges(in2026, in2027)) {
+      const whole = full.find((g) => g.id === group.id)!;
+      expect(group.sourceId).toBe(whole.sourceId);
+      for (const { previous, ...row } of group.rows) {
+        expect(previous).not.toBe(row.value);
+        expect(whole.rows).toContainEqual(row);
+      }
+    }
+  });
+
+  it('matches a row across years in its label', () => {
+    const rows = ruleSetChanges(in2026, in2027).flatMap((g) => g.rows);
+    expect(rows).toContainEqual(
+      expect.objectContaining({
+        label: 'Full Retirement Sum, turning 55 in 2027',
+        value: '$228,200',
+        previous: '$220,400',
+      }),
+    );
+    expect(rows.map((r) => r.label)).not.toContain('Ordinary Wage ceiling');
+    expect(rows.map((r) => r.value)).not.toContain('No longer listed');
   });
 });
 
@@ -140,7 +174,7 @@ describe('AssumptionsPanel', () => {
     expect(html).toContain('From 1 January 2027');
   });
 
-  it('shows every rule set when a projection spans more than one, oldest first, each with its own figures', () => {
+  it('shows every rule set oldest first, the first in full and later ones as changes', () => {
     expect(result.ruleSetIds).toEqual(['sg-cpf-2026-01', 'sg-cpf-2027-01']);
     const text = renderToString(<AssumptionsPanel result={result} />)
       .replace(/<[^>]+>/g, ' ')
@@ -157,6 +191,8 @@ describe('AssumptionsPanel', () => {
     expect(text.slice(at2026, at2027)).toContain('Age above 55 to 60 18% employee + 16% employer');
     expect(text.slice(at2027)).toContain('Age above 55 to 60 19% employee + 16.5% employer');
     expect(text.slice(at2027)).toContain('$228,200');
+    expect(text.slice(at2026, at2027)).toContain('Ordinary Wage ceiling');
+    expect(text.slice(at2027)).not.toContain('Ordinary Wage ceiling');
   });
 
   it('shows one rule set for a link pinned to 2026', () => {
