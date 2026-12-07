@@ -23,6 +23,8 @@ export interface AssumptionRow {
   value: string;
   /** Only when the figure comes from a different page from its group. */
   sourceId?: SourceId;
+  /** What the value was under the rule set before, in a list of changes. */
+  previous?: string;
 }
 
 export interface AssumptionGroup {
@@ -285,6 +287,31 @@ export function ruleSetGroups(rules: RuleSet): AssumptionGroup[] {
       ],
     },
   ];
+}
+
+/** Some labels carry their year ("turning 55 in 2027"); the row is still the same one. */
+const rowKey = (label: string) => label.replace(/\b20\d{2}\b/g, '');
+
+/**
+ * What `next` changes from `previous`: only the rows whose value differs, in
+ * their usual groups, each keeping its source. A row that one set has and the
+ * other lacks counts as a change.
+ */
+export function ruleSetChanges(previous: RuleSet, next: RuleSet): AssumptionGroup[] {
+  const before = new Map(ruleSetGroups(previous).map((group) => [group.id, group.rows]));
+  return ruleSetGroups(next).flatMap((group) => {
+    const old = new Map((before.get(group.id) ?? []).map((row) => [rowKey(row.label), row]));
+    const rows: AssumptionRow[] = [];
+    for (const row of group.rows) {
+      const was = old.get(rowKey(row.label));
+      old.delete(rowKey(row.label));
+      if (was?.value !== row.value) rows.push({ ...row, previous: was?.value ?? 'not listed' });
+    }
+    for (const gone of old.values()) {
+      rows.push({ ...gone, value: 'No longer listed', previous: gone.value });
+    }
+    return rows.length ? [{ ...group, rows }] : [];
+  });
 }
 
 const MONTHS = [

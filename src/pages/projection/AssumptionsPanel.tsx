@@ -6,6 +6,7 @@ import {
   assumptionGroup,
   effectiveRange,
   layOutRows,
+  ruleSetChanges,
   ruleSetGroups,
   type AssumptionGroup,
 } from './assumptions';
@@ -15,7 +16,8 @@ import {
  *
  * Visible by default: this is the evidence behind every figure above, so it
  * is not tucked behind a disclosure. A projection that crosses a rule change
- * shows one section per rule set, oldest first.
+ * shows one section per rule set, oldest first: the first in full, and each
+ * later one as only what it changes, so unchanged figures are not repeated.
  */
 export function AssumptionsPanel({ result }: { result: ProjectionResult }) {
   const ruleSets: RuleSet[] = result.ruleSetIds.map((id) => ruleSetById(id) ?? CURRENT_RULE_SET);
@@ -43,23 +45,34 @@ export function AssumptionsPanel({ result }: { result: ProjectionResult }) {
 
         <Group group={assumptionGroup(result.input, latest)} headingLevel={4} />
 
-        {ruleSets.map((rules) => (
-          <section
-            key={rules.id}
-            aria-label={`CPF rules as at ${rules.label}`}
-            className="flex flex-col gap-4"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-line pb-1">
-              <h4 className="text-[0.9375rem] font-semibold text-ink">CPF rules as at {rules.label}</h4>
-              <span className="text-[0.75rem] text-ink-subtle">{effectiveRange(rules)}</span>
-            </div>
-            <div className="grid grid-cols-1 gap-x-8 gap-y-5 xl:grid-cols-2">
-              {ruleSetGroups(rules).map((group) => (
-                <Group key={group.id} group={group} />
-              ))}
-            </div>
-          </section>
-        ))}
+        {ruleSets.map((rules, index) => {
+          const previous = ruleSets[index - 1];
+          const groups = previous ? ruleSetChanges(previous, rules) : ruleSetGroups(rules);
+          return (
+            <section
+              key={rules.id}
+              aria-label={`CPF rules as at ${rules.label}`}
+              className="flex flex-col gap-4"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-line pb-1">
+                <h4 className="text-[0.9375rem] font-semibold text-ink">CPF rules as at {rules.label}</h4>
+                <span className="text-[0.75rem] text-ink-subtle">{effectiveRange(rules)}</span>
+              </div>
+              {previous ? (
+                <p className="text-[0.8125rem] text-ink-muted">
+                  {groups.length
+                    ? `Only what differs from the rules as at ${previous.label} is listed. Everything else stays the same.`
+                    : `No figure differs from the rules as at ${previous.label}.`}
+                </p>
+              ) : null}
+              <div className="grid grid-cols-1 gap-x-8 gap-y-5 xl:grid-cols-2">
+                {groups.map((group) => (
+                  <Group key={group.id} group={group} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </CardBody>
     </Card>
   );
@@ -95,6 +108,11 @@ function Group({ group, headingLevel = 5 }: { group: AssumptionGroup; headingLev
               )}
             >
               <span data-numeric>{row.value}</span>
+              {row.previous ? (
+                <span className="text-[0.75rem] text-ink-subtle" data-numeric>
+                  was {row.previous}
+                </span>
+              ) : null}
               {row.link ? (
                 <span className="flex items-baseline gap-1.5">
                   {row.link.covers > 1 ? (
