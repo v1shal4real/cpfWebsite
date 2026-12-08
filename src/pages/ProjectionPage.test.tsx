@@ -42,8 +42,7 @@ describe('landing on the projection page', () => {
     expect(text).toContain(formatMoney(total(summary.atEnd.balances)));
   });
 
-  it('carries the rules-as-at stamp and projection framing', () => {
-    expect(text).toContain('Rules as at');
+  it('carries the projection framing', () => {
     expect(text).toMatch(/projection, not advice/i);
   });
 

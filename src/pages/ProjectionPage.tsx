@@ -158,7 +158,7 @@ export function ProjectionPage({
         </h1>
         <p className="text-ink-muted">
           An illustrative calculation from published CPF Board parameters and the inputs below. It is a
-          projection, not advice, and suggests no course of action.
+          projection, not advice.
         </p>
         <CopyLinkButton label="Copy link to this projection" className="mt-1" />
         {/* Above the headline tiles: below them, the inputs are already next on screen. */}
@@ -178,9 +178,9 @@ export function ProjectionPage({
           <LinkNotice notices={linkNotices} />
           {outcome.ok ? null : <StaleNotice errors={outcome.errors} hasEarlierResult={shown !== null} />}
           {comparison ? (
-            <ComparisonView {...comparison} active={deferred.active} ruleSet={ruleSet} />
+            <ComparisonView {...comparison} active={deferred.active} />
           ) : shown ? (
-            <HeadlineRow result={shown} ruleSet={ruleSet} />
+            <HeadlineRow result={shown} />
           ) : null}
         </div>
         <InputsRegion

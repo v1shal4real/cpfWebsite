@@ -1,9 +1,7 @@
 import { memo } from 'react';
 import { Badge, Money, StatTile } from '@/components/ui';
-import { RulesStamp } from '@/components/layout/RulesStamp';
 import type { ProjectionResult } from '@/engine/types';
 import { formatMoney } from '@/lib/format';
-import type { RuleSet } from '@/rules';
 import { SERIES } from '@/theme/series';
 import { comparisonMetric } from './comparisonMetric';
 import { headlineFigures, retirementSumContext } from './headlineFigures';
@@ -27,7 +25,6 @@ export interface ComparisonViewProps {
   /** `null` while B's inputs cannot be projected. */
   resultB: ProjectionResult | null;
   active: ScenarioId;
-  ruleSet: RuleSet;
 }
 
 /** Memoised: its props only change when the projection does, not on every keystroke. */
@@ -35,7 +32,6 @@ export const ComparisonView = memo(function ComparisonView({
   resultA,
   resultB,
   active,
-  ruleSet,
 }: ComparisonViewProps) {
   const metric = resultB ? comparisonMetric(resultA, resultB) : null;
   const statement = !resultB
@@ -62,10 +58,8 @@ export const ComparisonView = memo(function ComparisonView({
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <ScenarioColumn id="a" result={resultA} editing={active === 'a'} ruleSet={ruleSet} />
-        {resultB ? (
-          <ScenarioColumn id="b" result={resultB} editing={active === 'b'} ruleSet={ruleSet} />
-        ) : null}
+        <ScenarioColumn id="a" result={resultA} editing={active === 'a'} />
+        {resultB ? <ScenarioColumn id="b" result={resultB} editing={active === 'b'} /> : null}
       </div>
     </section>
   );
@@ -75,12 +69,10 @@ function ScenarioColumn({
   id,
   result,
   editing,
-  ruleSet,
 }: {
   id: ScenarioId;
   result: ProjectionResult;
   editing: boolean;
-  ruleSet: RuleSet;
 }) {
   const name = `Scenario ${id.toUpperCase()}`;
   const figures = headlineFigures(result);
@@ -97,7 +89,6 @@ function ScenarioColumn({
             label="Combined balances at 55"
             value={<Money value={at55.total} />}
             animationKey={at55.total}
-            source={<RulesStamp compact ruleSet={ruleSet} from={result.input.startMonth} />}
           />
           <StatTile
             label="Retirement Account at 55"
@@ -114,7 +105,6 @@ function ScenarioColumn({
         animationKey={figures.accruedInterest}
         accent={SERIES.accrued.color}
         context={figures.usedCpfForHousing ? undefined : 'No CPF used for housing.'}
-        source={at55 ? undefined : <RulesStamp compact ruleSet={ruleSet} from={result.input.startMonth} />}
       />
     </section>
   );

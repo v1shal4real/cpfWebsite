@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Callout, Card, CardBody, CardHeader, SourceLink } from '@/components/ui';
+import { Callout, Card, CardBody, CardHeader, Disclosure, SourceLink } from '@/components/ui';
 import { escalatingPayoutAt } from '@/engine/cpfLife';
 import type { ProjectionResult } from '@/engine/types';
 import { formatMoney, formatPercent } from '@/lib/format';
@@ -64,14 +64,14 @@ export const CpfLifeCard = memo(function CpfLifeCard({ result }: { result: Proje
         </dl>
 
         <Callout tone="note" title="Estimates, not quotes">
-          <p>
-            Read off CPF Board&apos;s published Standard Plan figures for a male member turning 55 in 2026, at
-            today&apos;s payout per dollar of premium; CPF Board notes payouts may be adjusted for long-term
-            changes in interest rates or life expectancy. The Escalating Plan starts about 20% below the
-            Standard Plan, a figure from a 2024 article on CPF Board&apos;s site. Amounts are in that
-            year&apos;s dollars. The CPF LIFE Estimator on CPF Board&apos;s site gives a member&apos;s own
-            figures.
-          </p>
+          <p>Based on CPF Board&apos;s published figures for a male member turning 55 in 2026.</p>
+          <Disclosure title="How this is worked out" className="border-0">
+            Read off the Standard Plan figures at today&apos;s payout per dollar of premium; CPF Board notes
+            payouts may be adjusted for long-term changes in interest rates or life expectancy. The Escalating
+            Plan starts about 20% below the Standard Plan, a figure from a 2024 article on CPF Board&apos;s
+            site. Amounts are in that year&apos;s dollars. The CPF LIFE Estimator on CPF Board&apos;s site
+            gives a member&apos;s own figures.
+          </Disclosure>
           <p className="flex flex-wrap gap-2 pt-1">
             <SourceLink sourceId="cpfLifePayouts" variant="chip" />
             <SourceLink sourceId="cpfLifeEscalatingPlan" variant="chip" />

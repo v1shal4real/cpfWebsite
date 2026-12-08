@@ -1,7 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { ProjectionPage } from '@/pages/ProjectionPage';
-import { CURRENT_RULE_SET } from '@/rules';
 import { DEFAULT_FORM, type FormValues } from './form';
 import type { Scenarios } from './scenarios';
 
@@ -33,13 +32,12 @@ describe('side-by-side comparison', () => {
     expect(text.indexOf(statements![0]!)).toBeLessThan(text.indexOf('Scenario A '));
   });
 
-  it('shows both scenarios, each with the rules-as-at stamp', () => {
+  it('shows both scenarios, without repeating the rules stamp in each', () => {
     const columns = [...html.matchAll(/<section aria-label="Scenario (A|B)"[\s\S]*?<\/section>/g)].map(
       (m) => m[0],
     );
     expect(columns).toHaveLength(2);
-    for (const column of columns) expect(column).toContain(`Rules as at`);
-    expect(text).toContain(CURRENT_RULE_SET.label);
+    for (const column of columns) expect(column).not.toContain('Rules as at');
   });
 
   it('marks only which scenario is being edited, and labels the detail below', () => {

@@ -74,17 +74,17 @@ polite live region ("Age 65y. Total balances $1,428,882. Contribution rate 25%."
 Run with **NVDA + Firefox or Chrome** on Windows and **VoiceOver + Safari** on
 macOS and iOS. Record pass/fail per row.
 
-| #   | Do                                           | Expect to hear                                                                                      |
-| --- | -------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 1   | Load the page, read from the top             | Page title; h1 "Your CPF balances, projected to 65"; headline figures with their labels             |
-| 2   | Tab to "Gross monthly salary"                | Name, "required", value, hint "Ordinary Wages only…", unit "in Singapore dollars"                   |
-| 3   | Clear the salary                             | The stale notice and its list of problems; the field reads as invalid with its error                |
-| 4   | Arrow through the housing plan               | "radio button, n of 3, checked" for each option                                                     |
-| 5   | Choose HDB loan, reach the retention note    | The "Why $20,000?" note is read in order after its field                                            |
-| 6   | Reach the chart                              | Figure title and one-sentence summary; the data table, with "Age" row headers                       |
-| 7   | Switch to the Table tab                      | "tab, selected"; the table caption and headers                                                      |
-| 8   | Move the timeline with arrow keys            | Age and month on each step; after a pause, the live summary of total and contribution rate          |
-| 9   | Add scenario B, change the salary            | "1 field differs from scenario A"; the changed field's "Changed from A" mark                        |
-| 10  | Read the comparison                          | The single difference sentence first, then Scenario A and B columns, each with its rules-as-at date |
-| 11  | Press "Copy link to this projection"         | "Link copied to clipboard."                                                                         |
-| 12  | List links (NVDA Insert+F7, VoiceOver rotor) | Each source link says it opens in a new tab                                                         |
+| #   | Do                                           | Expect to hear                                                                                             |
+| --- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 1   | Load the page, read from the top             | Page title; h1 "Your CPF balances, projected to 65"; headline figures with their labels                    |
+| 2   | Tab to "Gross monthly salary"                | Name, "required", value, hint "Ordinary Wages only…", unit "in Singapore dollars"                          |
+| 3   | Clear the salary                             | The stale notice and its list of problems; the field reads as invalid with its error                       |
+| 4   | Arrow through the housing plan               | "radio button, n of 3, checked" for each option                                                            |
+| 5   | Choose HDB loan, reach the retention note    | The "Why $20,000?" note is read in order after its field                                                   |
+| 6   | Reach the chart                              | Figure title and one-sentence summary; the data table, with "Age" row headers                              |
+| 7   | Switch to the Table tab                      | "tab, selected"; the table caption and headers                                                             |
+| 8   | Move the timeline with arrow keys            | Age and month on each step; after a pause, the live summary of total and contribution rate                 |
+| 9   | Add scenario B, change the salary            | "1 field differs from scenario A"; the changed field's "Changed from A" mark                               |
+| 10  | Read the comparison                          | The single difference sentence first, then Scenario A and B columns; the rules-as-at date is in the header |
+| 11  | Press "Copy link to this projection"         | "Link copied to clipboard."                                                                                |
+| 12  | List links (NVDA Insert+F7, VoiceOver rotor) | Each source link says it opens in a new tab                                                                |

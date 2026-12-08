@@ -117,6 +117,14 @@ describe.each(Object.entries(VIEWS))('%s', (_, view) => {
   it('keeps the projection framing on screen', () => {
     expect(html).toMatch(/projection, not advice/i);
   });
+
+  it('says it once above the footer, and dates the rules only in the header there', () => {
+    const above = textOf(html.split('<footer')[0]!.replace(/not advice/gi, 'NOT-ADVICE'));
+    expect(above.match(/NOT-ADVICE/g)).toHaveLength(1);
+    // The header holds two copies, one per breakpoint; only one is ever shown.
+    const main = textOf(html.slice(html.indexOf('<main'), html.indexOf('</main>')));
+    expect(main).not.toMatch(/with changes from 1 January 2027/);
+  });
 });
 
 describe('the checks themselves', () => {

@@ -171,7 +171,7 @@ A link renders the same figures whenever it is opened:
 - **Pinned rules.** `r` pins the rule set. The engine takes it as `rulesAsAt`
   and considers only the rule sets up to that one, treating it as still in
   force, so a link made today keeps today's rules after later sets are added.
-  The rules stamps in the page, header and footer show the pinned set.
+  The rules stamps in the header and footer show the pinned set.
 
 Malformed or old links degrade, never fail. An unknown schema version opens
 on the defaults; an unknown rule set uses the current rules; an unreadable

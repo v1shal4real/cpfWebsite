@@ -76,12 +76,7 @@ function Header({ ruleSet, startMonth }: { ruleSet?: RuleSet | undefined; startM
           >
             <LogoMark />
           </span>
-          <div className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate text-sm font-semibold text-ink">CPF Projection</span>
-            <span className="hidden truncate text-[0.6875rem] text-ink-subtle sm:block">
-              An illustrative calculation, not advice
-            </span>
-          </div>
+          <span className="truncate text-sm font-semibold text-ink">CPF Projection</span>
         </div>
 
         <div className="flex items-center gap-3">

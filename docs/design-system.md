@@ -13,7 +13,8 @@ obvious from the code. Read this before adding a component or a colour.
    `RulesStamp` exist so that qualifying text lives next to the number it
    qualifies.
 3. **Every figure is traceable.** Rule parameters render with a `SourceLink`.
-   Every view carries a `RulesStamp`. Nothing renders a rule value that did not
+   Every view carries a `RulesStamp`, in the sticky header and the footer, not
+   repeated beside the figures. Nothing renders a rule value that did not
    come through `src/rules`.
 4. **Every chart has a table.** `ChartFrame` renders the table for screen
    readers while the chart is showing, and as a visible view on request.
