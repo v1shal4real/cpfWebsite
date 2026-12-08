@@ -53,7 +53,7 @@ export function Field({
     >
       <div className={cn('flex flex-col gap-1.5', className)}>
         <div className={cn('flex items-baseline justify-between gap-3', labelHidden && 'sr-only-abs')}>
-          <label htmlFor={controlId} className="text-[0.8125rem] font-medium text-ink">
+          <label htmlFor={controlId} className="text-[0.875rem] font-medium text-ink">
             {label}
             {required ? (
               <span className="ml-0.5 text-ink-subtle" aria-hidden="true">

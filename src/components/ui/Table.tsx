@@ -62,7 +62,7 @@ export function Table({
         data-density={density}
         data-sticky-first={stickyFirstColumn || undefined}
         className={cn(
-          'w-full border-collapse text-left text-[0.8125rem]',
+          'w-full border-collapse text-left text-[0.875rem]',
           // Density
           'data-[density=comfortable]:[&_td]:py-2.5 data-[density=comfortable]:[&_th]:py-2.5',
           'data-[density=compact]:[&_td]:py-1.5 data-[density=compact]:[&_th]:py-1.5',
@@ -75,7 +75,7 @@ export function Table({
       >
         <caption
           className={cn(
-            'px-3 pb-2 pt-3 text-left text-[0.8125rem] font-medium text-ink',
+            'px-3 pb-2 pt-3 text-left text-[0.875rem] font-medium text-ink',
             captionHidden && 'sr-only-abs',
           )}
         >

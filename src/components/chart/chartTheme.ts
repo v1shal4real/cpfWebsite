@@ -7,7 +7,7 @@
  * things in the plot.
  */
 
-export const CHART_FONT_SIZE = 11;
+export const CHART_FONT_SIZE = 12;
 
 export const axisTick = {
   fill: 'var(--ink-subtle)',

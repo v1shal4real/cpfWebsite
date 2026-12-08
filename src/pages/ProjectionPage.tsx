@@ -5,6 +5,7 @@ import { projectDraft } from '@/engine/project';
 import type { MonthStamp, ProjectionResult } from '@/engine/types';
 import { INPUT_LIMITS, type FieldError } from '@/engine/validate';
 import { cn } from '@/lib/cn';
+import { formatMonth } from '@/lib/format';
 import { CURRENT_RULE_SET, ruleSetById, type RuleSet } from '@/rules';
 import { AssumptionsPanel } from './projection/AssumptionsPanel';
 import { BalanceChart } from './projection/BalanceChart';
@@ -151,18 +152,21 @@ export function ProjectionPage({
   const onChange = (patch: Partial<FormValues>) => setScenarios((previous) => updateActive(previous, patch));
 
   return (
-    <Container className="flex flex-col gap-6 py-6 sm:gap-8 sm:py-10">
+    <Container className="flex flex-col gap-4 py-4 sm:gap-8 sm:py-10">
       <header className="flex max-w-3xl flex-col gap-2">
         <h1 className="text-[1.625rem] leading-tight text-ink sm:text-[2rem]">
           Your CPF balances, projected to {shown ? shown.input.endAge : INPUT_LIMITS.projectionEndAge}
         </h1>
-        <p className="text-ink-muted">
-          An illustrative calculation from published CPF Board parameters and the inputs below. It is a
-          projection, not advice.
+        <p className="text-[0.875rem] text-ink-muted sm:text-[0.9375rem]">
+          An illustrative calculation from published CPF Board parameters and your inputs. It is a projection,
+          not advice.
         </p>
-        <CopyLinkButton label="Copy link to this projection" className="mt-1" />
-        {/* Above the headline tiles: below them, the inputs are already next on screen. */}
-        <JumpToInputs />
+        {/* One row, so the headline figure starts higher on a phone. */}
+        <div className="flex flex-wrap items-start gap-x-4 gap-y-1 sm:mt-1">
+          <CopyLinkButton label="Copy link to this projection" />
+          {/* Above the headline tiles: below them, the inputs are already next on screen. */}
+          <JumpToInputs />
+        </div>
       </header>
 
       <div
@@ -298,7 +302,7 @@ function InputsRegion({
         <CardHeader
           as="h2"
           title={<span id="inputs-heading">Your inputs</span>}
-          description={`Every figure follows from these. The projection starts in ${startMonth}.`}
+          description={`Every figure follows from these. The projection starts in ${formatMonth(startMonth)}.`}
         />
         <CardBody className="flex flex-col gap-5">
           <ScenarioBar scenarios={scenarios} onChange={onScenariosChange} changedCount={changed?.size ?? 0} />

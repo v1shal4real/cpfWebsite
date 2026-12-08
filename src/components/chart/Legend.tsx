@@ -42,11 +42,11 @@ export function Legend({ items, hidden, onToggle, className }: LegendProps) {
               className={cn('h-[3px] w-4 shrink-0 rounded-full transition-opacity', isHidden && 'opacity-30')}
               style={{ backgroundColor: meta.color }}
             />
-            <span className={cn('text-[0.8125rem] text-ink-muted', isHidden && 'line-through opacity-60')}>
+            <span className={cn('text-[0.875rem] text-ink-muted', isHidden && 'line-through opacity-60')}>
               {item.label ?? meta.label}
             </span>
             {item.value !== undefined ? (
-              <span className="text-[0.8125rem] font-medium text-ink tabular-nums" data-numeric>
+              <span className="text-[0.875rem] font-medium text-ink tabular-nums" data-numeric>
                 {item.value}
               </span>
             ) : null}

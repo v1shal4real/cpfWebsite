@@ -84,6 +84,11 @@ export function formatAgeMonths(totalMonths: number): string {
   return months === 0 ? `${years}y` : `${years}y ${months}m`;
 }
 
+/** `December 2026`, from a `YYYY-MM` stamp. Visible dates are always in words. */
+export function formatMonth(stamp: string): string {
+  return formatEffectiveDate(`${stamp}-01`).replace(/^1 /, '');
+}
+
 /** `1 January 2026` — the form used for every rules-as-at stamp. */
 export function formatEffectiveDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number);

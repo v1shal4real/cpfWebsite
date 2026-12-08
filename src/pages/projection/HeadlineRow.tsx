@@ -91,7 +91,7 @@ export const HeadlineRow = memo(function HeadlineRow({ result }: { result: Proje
       </div>
       {/* A zero is not a figure worth a tile: say it once, quietly. */}
       {figures.usedCpfForHousing ? null : (
-        <p className="text-[0.8125rem] text-ink-muted">
+        <p className="text-[0.875rem] text-ink-muted">
           No CPF used for housing in this projection, so no accrued interest is owed on a sale.
         </p>
       )}

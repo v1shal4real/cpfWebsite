@@ -54,7 +54,7 @@ export function Callout({ tone = 'note', title, className, children }: CalloutPr
     <div
       role={style.role}
       className={cn(
-        'relative overflow-hidden rounded-md py-3 pl-4 pr-4 text-[0.8125rem] leading-relaxed',
+        'relative overflow-hidden rounded-md py-3 pl-4 pr-4 text-[0.875rem] leading-relaxed',
         style.box,
         className,
       )}

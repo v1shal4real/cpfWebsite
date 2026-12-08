@@ -39,7 +39,7 @@ export function SourceLink({
       className={cn(
         'group inline-flex items-center gap-1 text-accent',
         variant === 'chip'
-          ? 'rounded-sm border border-line bg-surface-2 px-1.5 py-0.5 text-[0.6875rem] font-medium no-underline hover:border-line-strong'
+          ? 'rounded-sm border border-line bg-surface-2 px-1.5 py-0.5 text-[0.75rem] font-medium no-underline hover:border-line-strong'
           : 'text-[0.75rem] underline decoration-accent/40 underline-offset-2 hover:decoration-accent',
         className,
       )}

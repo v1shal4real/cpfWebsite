@@ -74,7 +74,7 @@ export function ChartFrame({
           </figcaption>
           <p
             id={`${id}-summary`}
-            className={cn('text-[0.8125rem] leading-snug text-ink-muted', !summaryVisible && 'sr-only-abs')}
+            className={cn('text-[0.875rem] leading-snug text-ink-muted', !summaryVisible && 'sr-only-abs')}
           >
             {summary}
           </p>
@@ -104,7 +104,7 @@ export function ChartFrame({
         </TabPanel>
       </Tabs>
 
-      {notes ? <div className="text-[0.8125rem] leading-snug text-ink-muted">{notes}</div> : null}
+      {notes ? <div className="text-[0.875rem] leading-snug text-ink-muted">{notes}</div> : null}
 
       {footer ? (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-[0.75rem] text-ink-subtle">

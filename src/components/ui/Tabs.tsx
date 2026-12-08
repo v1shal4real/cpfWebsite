@@ -119,7 +119,7 @@ export function Tab({
       disabled={disabled}
       onClick={() => setValue(value)}
       className={cn(
-        'relative -mb-px inline-flex h-9 items-center px-3 text-[0.8125rem] font-medium',
+        'relative -mb-px inline-flex h-9 items-center px-3 text-[0.875rem] font-medium',
         'transition-colors duration-100 disabled:pointer-events-none disabled:opacity-45',
         selected ? 'text-ink' : 'text-ink-subtle hover:text-ink',
         className,

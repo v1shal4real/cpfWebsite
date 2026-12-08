@@ -55,7 +55,7 @@ export function CardHeader({ title, description, actions, as: Heading = 'h3', cl
     <div className={cn('flex items-start justify-between gap-4', className)}>
       <div className="flex min-w-0 flex-col gap-1">
         <Heading className="text-[0.9375rem] leading-tight text-ink">{title}</Heading>
-        {description ? <p className="text-[0.8125rem] leading-snug text-ink-muted">{description}</p> : null}
+        {description ? <p className="text-[0.875rem] leading-snug text-ink-muted">{description}</p> : null}
       </div>
       {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
     </div>

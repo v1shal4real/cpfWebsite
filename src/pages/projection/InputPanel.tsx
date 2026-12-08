@@ -441,7 +441,7 @@ function Group({
         {legend}
       </legend>
       <div className="clear-left flex flex-col gap-4 pt-1">
-        {description ? <p className="text-[0.8125rem] text-ink-muted">{description}</p> : null}
+        {description ? <p className="text-[0.875rem] text-ink-muted">{description}</p> : null}
         {children}
       </div>
     </fieldset>
@@ -476,7 +476,7 @@ function OptionalSection({
   return (
     <Disclosure title={title} summary={hasValue ? 'Set' : 'Optional'} open={open} onOpenChange={setChosen}>
       <div className="flex flex-col gap-4">
-        {description ? <p className="text-[0.8125rem] text-ink-muted">{description}</p> : null}
+        {description ? <p className="text-[0.875rem] text-ink-muted">{description}</p> : null}
         {children}
       </div>
     </Disclosure>

@@ -50,6 +50,22 @@ light and 2.79:1 dark. `line` and `line-strong` are decorative and exempt.
 In SVG and Recharts props, use the raw variables (`var(--series-oa)`) via
 `src/theme/series.ts` — never a hex value, never an index into an array.
 
+## Text sizes
+
+Three sizes for running text and labels. Add no others.
+
+| Size | Class                            | Use                                    |
+| ---- | -------------------------------- | -------------------------------------- |
+| 12px | `text-[0.75rem]`, `text-xs`      | Captions, hints, source chips, ticks   |
+| 14px | `text-[0.875rem]`, `text-sm`     | Labels, rows, controls, secondary text |
+| 15px | `text-[0.9375rem]`, body default | Body copy and card titles              |
+
+Headings and headline figures are larger and sit outside this scale. The one
+smaller mark is the "?" inside `InfoTip`, which is drawn as an icon.
+
+Visible dates are in words: `1 January 2026` (`formatEffectiveDate`) or
+`December 2026` (`formatMonth`), never `2026-12`.
+
 ## Data colour
 
 The five series hues are categorical slots 1, 2, 3, 7 and 8 of the reference

@@ -50,7 +50,7 @@ export const ComparisonView = memo(function ComparisonView({
           {statement}
         </p>
         {metric ? (
-          <p className="mt-1 text-[0.8125rem] text-ink-muted">
+          <p className="mt-1 text-[0.875rem] text-ink-muted">
             Scenario A {formatMoney(metric.a)}, scenario B {formatMoney(metric.b)}: all four accounts, once
             the Retirement Account is formed.
           </p>
