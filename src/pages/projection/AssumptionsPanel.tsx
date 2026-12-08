@@ -1,4 +1,5 @@
-import { Callout, Card, CardBody, CardHeader, SourceLink } from '@/components/ui';
+import { useState } from 'react';
+import { Callout, Card, CardBody, CardHeader, Disclosure, SourceLink } from '@/components/ui';
 import type { ProjectionResult } from '@/engine/types';
 import { CURRENT_RULE_SET, ruleSetById, type RuleSet } from '@/rules';
 import { cn } from '@/lib/cn';
@@ -14,21 +15,29 @@ import {
 /**
  * Every parameter the projection used, with its effective date and source.
  *
- * Visible by default: this is the evidence behind every figure above, so it
- * is not tucked behind a disclosure. A projection that crosses a rule change
+ * The assumptions are always visible: they are choices behind the figures, not
+ * published rules. The rule tables are long, so they open on demand, under a
+ * heading that names the rule sets inside. A projection that crosses a rule change
  * shows one section per rule set, oldest first: the first in full, and each
  * later one as only what it changes, so unchanged figures are not repeated.
  */
-export function AssumptionsPanel({ result }: { result: ProjectionResult }) {
+export function AssumptionsPanel({
+  result,
+  defaultRulesOpen = false,
+}: {
+  result: ProjectionResult;
+  defaultRulesOpen?: boolean;
+}) {
   const ruleSets: RuleSet[] = result.ruleSetIds.map((id) => ruleSetById(id) ?? CURRENT_RULE_SET);
   const latest = ruleSets.at(-1) ?? CURRENT_RULE_SET;
+  const [open, setOpen] = useState(defaultRulesOpen);
 
   return (
     <Card>
       <CardHeader
         as="h3"
         title={<span id="assumptions-heading">Assumptions and sources</span>}
-        description="Every CPF parameter this projection used, when it took effect, and where it is published. Figures marked yours are your inputs."
+        description="What this projection assumes, and every CPF parameter it used with its effective date and source. Figures marked yours are your inputs."
       />
       <CardBody className="flex flex-col gap-6">
         {ruleSets.length > 1 ? (
@@ -45,34 +54,50 @@ export function AssumptionsPanel({ result }: { result: ProjectionResult }) {
 
         <Group group={assumptionGroup(result.input, latest)} headingLevel={4} />
 
-        {ruleSets.map((rules, index) => {
-          const previous = ruleSets[index - 1];
-          const groups = previous ? ruleSetChanges(previous, rules) : ruleSetGroups(rules);
-          return (
-            <section
-              key={rules.id}
-              aria-label={`CPF rules as at ${rules.label}`}
-              className="flex flex-col gap-4"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-line pb-1">
-                <h4 className="text-[0.9375rem] font-semibold text-ink">CPF rules as at {rules.label}</h4>
-                <span className="text-[0.75rem] text-ink-subtle">{effectiveRange(rules)}</span>
-              </div>
-              {previous ? (
-                <p className="text-[0.8125rem] text-ink-muted">
-                  {groups.length
-                    ? `Only what differs from the rules as at ${previous.label} is listed. Everything else stays the same.`
-                    : `No figure differs from the rules as at ${previous.label}.`}
-                </p>
-              ) : null}
-              <div className="grid grid-cols-1 gap-x-8 gap-y-5 xl:grid-cols-2">
-                {groups.map((group) => (
-                  <Group key={group.id} group={group} />
-                ))}
-              </div>
-            </section>
-          );
-        })}
+        <Disclosure
+          title={
+            <>
+              CPF rule tables
+              <span className="block text-[0.8125rem] font-normal text-ink-muted">
+                Rules as at {ruleSets.map((rules) => rules.label).join(' and ')}
+              </span>
+            </>
+          }
+          summary={open ? 'Hide' : 'Show'}
+          open={open}
+          onOpenChange={setOpen}
+          className="border-t"
+          contentClassName="flex flex-col gap-6 pl-0 text-ink"
+        >
+          {ruleSets.map((rules, index) => {
+            const previous = ruleSets[index - 1];
+            const groups = previous ? ruleSetChanges(previous, rules) : ruleSetGroups(rules);
+            return (
+              <section
+                key={rules.id}
+                aria-label={`CPF rules as at ${rules.label}`}
+                className="flex flex-col gap-4"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-line pb-1">
+                  <h4 className="text-[0.9375rem] font-semibold text-ink">CPF rules as at {rules.label}</h4>
+                  <span className="text-[0.75rem] text-ink-subtle">{effectiveRange(rules)}</span>
+                </div>
+                {previous ? (
+                  <p className="text-[0.8125rem] text-ink-muted">
+                    {groups.length
+                      ? `Only what differs from the rules as at ${previous.label} is listed. Everything else stays the same.`
+                      : `No figure differs from the rules as at ${previous.label}.`}
+                  </p>
+                ) : null}
+                <div className="grid grid-cols-1 gap-x-8 gap-y-5 xl:grid-cols-2">
+                  {groups.map((group) => (
+                    <Group key={group.id} group={group} />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </Disclosure>
       </CardBody>
     </Card>
   );

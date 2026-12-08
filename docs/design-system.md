@@ -145,27 +145,27 @@ only, and is dropped from the production bundle.
 
 ## Component inventory
 
-| Component                                                            | File                      | Notes                                       |
-| -------------------------------------------------------------------- | ------------------------- | ------------------------------------------- |
-| `Button`, `IconButton`                                               | `ui/Button.tsx`           | primary / secondary / ghost / link          |
-| `Field`, `useFieldControl`                                           | `ui/Field.tsx`            | Label, hint, error wiring                   |
-| `TextInput`, `NumericInput`, `MoneyInput`, `PercentInput`            | `ui/Input.tsx`            | Format on blur, clamp on blur               |
-| `Select`                                                             | `ui/Select.tsx`           | Native select                               |
-| `SegmentedControl`                                                   | `ui/SegmentedControl.tsx` | Radio group with sliding indicator          |
-| `Slider`                                                             | `ui/Slider.tsx`           | Native range; basis for the timeline scrub  |
-| `Switch`, `Checkbox`                                                 | `ui/Toggle.tsx`           |                                             |
-| `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Section`, `Divider` | `ui/Card.tsx`             |                                             |
-| `Badge`, `Swatch`                                                    | `ui/Badge.tsx`            |                                             |
-| `Callout`                                                            | `ui/Callout.tsx`          | note / info / caution / critical            |
-| `Tooltip`, `InfoTip`                                                 | `ui/Tooltip.tsx`          |                                             |
-| `Disclosure`                                                         | `ui/Disclosure.tsx`       | For derivations, not for hiding assumptions |
-| `Tabs`, `TabList`, `Tab`, `TabPanel`                                 | `ui/Tabs.tsx`             |                                             |
-| `Table`, `THead`, `TBody`, `TFoot`, `Tr`, `Th`, `Td`                 | `ui/Table.tsx`            |                                             |
-| `Money`, `MoneyDelta`, `Percent`                                     | `ui/Value.tsx`            | All figures render through these            |
-| `StatTile`                                                           | `ui/StatTile.tsx`         | Headline numbers                            |
-| `SourceLink`                                                         | `ui/SourceLink.tsx`       | Per-figure attribution                      |
-| `VisuallyHidden`, `LiveRegion`, `Skeleton`, `DefinitionList`, `Kbd`  | `ui/Misc.tsx`             |                                             |
-| `ChartFrame`                                                         | `chart/ChartFrame.tsx`    | Title, summary, legend, chart/table views   |
-| `Legend`, `ChartTooltip`, `ChartTextures`, chart theme               | `chart/`                  |                                             |
-| `AppShell`, `Container`                                              | `layout/AppShell.tsx`     | Skip link, header, footer                   |
-| `RulesStamp`, `ThemeToggle`                                          | `layout/`                 |                                             |
+| Component                                                            | File                      | Notes                                        |
+| -------------------------------------------------------------------- | ------------------------- | -------------------------------------------- |
+| `Button`, `IconButton`                                               | `ui/Button.tsx`           | primary / secondary / ghost / link           |
+| `Field`, `useFieldControl`                                           | `ui/Field.tsx`            | Label, hint, error wiring                    |
+| `TextInput`, `NumericInput`, `MoneyInput`, `PercentInput`            | `ui/Input.tsx`            | Format on blur, clamp on blur                |
+| `Select`                                                             | `ui/Select.tsx`           | Native select                                |
+| `SegmentedControl`                                                   | `ui/SegmentedControl.tsx` | Radio group with sliding indicator           |
+| `Slider`                                                             | `ui/Slider.tsx`           | Native range; basis for the timeline scrub   |
+| `Switch`, `Checkbox`                                                 | `ui/Toggle.tsx`           |                                              |
+| `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Section`, `Divider` | `ui/Card.tsx`             |                                              |
+| `Badge`, `Swatch`                                                    | `ui/Badge.tsx`            |                                              |
+| `Callout`                                                            | `ui/Callout.tsx`          | note / info / caution / critical             |
+| `Tooltip`, `InfoTip`                                                 | `ui/Tooltip.tsx`          |                                              |
+| `Disclosure`                                                         | `ui/Disclosure.tsx`       | Derivations and rule tables, not assumptions |
+| `Tabs`, `TabList`, `Tab`, `TabPanel`                                 | `ui/Tabs.tsx`             |                                              |
+| `Table`, `THead`, `TBody`, `TFoot`, `Tr`, `Th`, `Td`                 | `ui/Table.tsx`            |                                              |
+| `Money`, `MoneyDelta`, `Percent`                                     | `ui/Value.tsx`            | All figures render through these             |
+| `StatTile`                                                           | `ui/StatTile.tsx`         | Headline numbers                             |
+| `SourceLink`                                                         | `ui/SourceLink.tsx`       | Per-figure attribution                       |
+| `VisuallyHidden`, `LiveRegion`, `Skeleton`, `DefinitionList`, `Kbd`  | `ui/Misc.tsx`             |                                              |
+| `ChartFrame`                                                         | `chart/ChartFrame.tsx`    | Title, summary, legend, chart/table views    |
+| `Legend`, `ChartTooltip`, `ChartTextures`, chart theme               | `chart/`                  |                                              |
+| `AppShell`, `Container`                                              | `layout/AppShell.tsx`     | Skip link, header, footer                    |
+| `RulesStamp`, `ThemeToggle`                                          | `layout/`                 |                                              |
