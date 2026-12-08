@@ -15,6 +15,7 @@ import { INPUTS_ID, JumpToInputs } from './projection/JumpToInputs';
 import { CpfLifeCard } from './projection/CpfLifeCard';
 import { SaleSummary } from './projection/SaleSummary';
 import { Timeline } from './projection/Timeline';
+import { usePinWhenFits } from './projection/usePinWhenFits';
 import {
   DEFAULT_FORM,
   errorsByField,
@@ -46,9 +47,10 @@ import {
  *   3. Results: the chart, timeline and assumptions panel, which need width
  *      and reward it.
  *
- * From the `lg` breakpoint the inputs move to a sticky left column beside the
- * results, so editing an input and watching the chart respond happen in one
- * view. Grid areas move them; the DOM order does not change, so the reading
+ * From the `lg` breakpoint the inputs move to a left column beside the
+ * results. It stays pinned there only while the whole panel fits the window,
+ * and otherwise scrolls with the page: never a scroll inside the page's scroll.
+ * Grid areas move them; the DOM order does not change, so the reading
  * and focus order stay the same at every width.
  *
  * The page owns the form values. The input panel edits them, and the
@@ -279,15 +281,18 @@ function InputsRegion({
   onScenariosChange: (next: Scenarios) => void;
   changed: ReadonlySet<FormField> | undefined;
 }) {
+  const { ref, pinned } = usePinWhenFits<HTMLElement>();
   return (
     <aside
+      ref={ref}
       id={INPUTS_ID}
       // Focusable only by script, for the jump link above it on narrow screens.
       tabIndex={-1}
       aria-labelledby="inputs-heading"
-      // Sticky beside the results on wide screens, scrolling on its own when
-      // it is taller than the window, so no field is ever out of reach.
-      className="min-w-0 scroll-mt-24 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:[grid-area:inputs]"
+      className={cn(
+        'min-w-0 scroll-mt-24 lg:self-start lg:[grid-area:inputs]',
+        pinned && 'lg:sticky lg:top-20',
+      )}
     >
       <Card>
         <CardHeader

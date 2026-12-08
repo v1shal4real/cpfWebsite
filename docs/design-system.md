@@ -115,9 +115,11 @@ focus order at every width:
    and the assumptions behind them are never more than a scroll apart.
 3. **Results.** Chart, timeline and assumptions panel, which need width.
 
-From `lg`, grid areas move the inputs into a sticky left column beside the
-headline and results, so editing an input and watching the figures respond
-happen in one view. Only grid areas change; the DOM order does not, so focus
+From `lg`, grid areas move the inputs into a left column beside the headline
+and results. The column is pinned only while the whole panel fits the window
+(`usePinWhenFits`); otherwise it scrolls with the page. It never has a scroll of
+its own, which hid fields below the fold. The cost is that on a short window the
+inputs leave the screen further down the results. Only grid areas change; the DOM order does not, so focus
 and screen-reader order never diverge from what the layout implies.
 
 The page opens on a projection of the default form values
