@@ -18,7 +18,7 @@ export interface LineStyleKeyItem {
 export function LineStyleKey({ items, label }: { items: readonly LineStyleKeyItem[]; label: string }) {
   return (
     <ul
-      className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] text-ink-muted"
+      className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.875rem] text-ink-muted"
       aria-label={label}
     >
       {items.map((item) => (

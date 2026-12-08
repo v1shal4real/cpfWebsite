@@ -85,7 +85,7 @@ function Header({ ruleSet, startMonth }: { ruleSet?: RuleSet | undefined; startM
         </div>
       </Container>
       {/* Below md, the stamp gets its own row rather than disappearing. */}
-      <Container className="flex h-8 items-center border-t border-line md:hidden">
+      <Container className="flex min-h-8 items-center border-t border-line py-1 md:hidden">
         <RulesStamp compact ruleSet={ruleSet} from={startMonth} />
       </Container>
     </header>

@@ -63,7 +63,7 @@ export function StatTile({
       ) : null}
 
       <div className="flex items-center gap-1.5">
-        <span className="text-[0.8125rem] font-medium leading-tight text-ink-muted">{label}</span>
+        <span className="text-[0.875rem] font-medium leading-tight text-ink-muted">{label}</span>
         {info}
       </div>
 
@@ -81,9 +81,9 @@ export function StatTile({
         {value}
       </motion.div>
 
-      {context ? <div className="text-[0.8125rem] leading-snug text-ink-muted">{context}</div> : null}
+      {context ? <div className="text-[0.875rem] leading-snug text-ink-muted">{context}</div> : null}
 
-      {source ? <div className="mt-1.5 text-[0.6875rem] text-ink-subtle">{source}</div> : null}
+      {source ? <div className="mt-1.5 text-[0.75rem] text-ink-subtle">{source}</div> : null}
     </div>
   );
 }

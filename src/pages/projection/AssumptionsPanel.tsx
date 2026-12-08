@@ -58,7 +58,7 @@ export function AssumptionsPanel({
           title={
             <>
               CPF rule tables
-              <span className="block text-[0.8125rem] font-normal text-ink-muted">
+              <span className="block text-[0.875rem] font-normal text-ink-muted">
                 Rules as at {ruleSets.map((rules) => rules.label).join(' and ')}
               </span>
             </>
@@ -83,7 +83,7 @@ export function AssumptionsPanel({
                   <span className="text-[0.75rem] text-ink-subtle">{effectiveRange(rules)}</span>
                 </div>
                 {previous ? (
-                  <p className="text-[0.8125rem] text-ink-muted">
+                  <p className="text-[0.875rem] text-ink-muted">
                     {groups.length
                       ? `Only what differs from the rules as at ${previous.label} is listed. Everything else stays the same.`
                       : `No figure differs from the rules as at ${previous.label}.`}
@@ -113,7 +113,7 @@ function Group({ group, headingLevel = 5 }: { group: AssumptionGroup; headingLev
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Heading className="text-[0.8125rem] font-semibold text-ink">{group.title}</Heading>
+        <Heading className="text-[0.875rem] font-semibold text-ink">{group.title}</Heading>
         {group.sourceId ? <SourceLink sourceId={group.sourceId} variant="chip" /> : null}
       </div>
       <dl className="flex flex-col">
@@ -125,10 +125,10 @@ function Group({ group, headingLevel = 5 }: { group: AssumptionGroup; headingLev
               !row.stacked && 'sm:flex-row sm:items-baseline sm:justify-between sm:gap-4',
             )}
           >
-            <dt className="text-[0.8125rem] text-ink-muted">{row.label}</dt>
+            <dt className="text-[0.875rem] text-ink-muted">{row.label}</dt>
             <dd
               className={cn(
-                'flex flex-wrap items-baseline gap-2 text-[0.8125rem] text-ink',
+                'flex flex-wrap items-baseline gap-2 text-[0.875rem] text-ink',
                 !row.stacked && 'sm:justify-end sm:text-right',
               )}
             >

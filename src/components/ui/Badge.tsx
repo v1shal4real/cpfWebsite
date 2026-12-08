@@ -42,7 +42,7 @@ export function Badge({ tone = 'neutral', glyphHidden = false, className, childr
     <span
       className={cn(
         'inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5',
-        'text-[0.6875rem] font-medium leading-4 tracking-wide',
+        'text-[0.75rem] font-medium leading-4 tracking-wide',
         TONES[tone],
         className,
       )}

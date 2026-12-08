@@ -310,7 +310,7 @@ export function DesignSystemPage() {
                   value: 'Age 55',
                   position: 'insideTopRight',
                   fill: 'var(--ink-muted)',
-                  fontSize: 11,
+                  fontSize: 12,
                 }}
               />
               <RechartsTooltip
@@ -691,7 +691,7 @@ function PreviewSection({
     <section className="flex flex-col gap-4" aria-label={title}>
       <div className="flex flex-col gap-1 border-b border-line pb-2">
         <h2 className="text-[1.125rem] text-ink">{title}</h2>
-        {description ? <p className="text-[0.8125rem] text-ink-muted">{description}</p> : null}
+        {description ? <p className="text-[0.875rem] text-ink-muted">{description}</p> : null}
       </div>
       {children}
     </section>

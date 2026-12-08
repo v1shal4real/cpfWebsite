@@ -23,6 +23,7 @@ import {
   gridProps,
   referenceLineProps,
   seriesLineProps,
+  CHART_FONT_SIZE,
 } from '@/components/chart';
 import type { ProjectionResult } from '@/engine/types';
 import { formatMoneyCompact } from '@/lib/format';
@@ -172,7 +173,12 @@ export function BalanceChart({ result, cursorAgeInMonths, onHoverAge, compare }:
             <ReferenceLine
               x={AGE_55}
               {...referenceLineProps}
-              label={{ value: 'Age 55', position: 'insideTopRight', fill: 'var(--ink-subtle)', fontSize: 11 }}
+              label={{
+                value: 'Age 55',
+                position: 'insideTopRight',
+                fill: 'var(--ink-subtle)',
+                fontSize: CHART_FONT_SIZE,
+              }}
             />
           ) : null}
           {cursorAgeInMonths !== undefined ? (

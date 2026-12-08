@@ -22,7 +22,7 @@ export function JumpToInputs() {
         // Already scrolled; focusing must not scroll a second time.
         target.focus({ preventScroll: true });
       }}
-      className="self-start py-1 text-sm font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent lg:hidden"
+      className="flex h-9.5 items-center text-sm font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent lg:hidden"
     >
       Jump to inputs
     </a>

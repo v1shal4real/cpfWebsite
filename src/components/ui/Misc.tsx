@@ -68,7 +68,7 @@ export function DefinitionList({
           key={index}
           className="flex items-baseline justify-between gap-4 border-b border-line py-2 last:border-0 sm:[&:nth-last-child(2)]:border-0"
         >
-          <dt className="flex min-w-0 items-center gap-2 text-[0.8125rem] text-ink-muted">
+          <dt className="flex min-w-0 items-center gap-2 text-[0.875rem] text-ink-muted">
             {item.swatch ? (
               <span
                 aria-hidden="true"
@@ -79,10 +79,10 @@ export function DefinitionList({
             {item.term}
           </dt>
           <dd className="flex shrink-0 flex-col items-end gap-0.5 text-right">
-            <span className="text-[0.8125rem] font-medium text-ink tabular-nums" data-numeric>
+            <span className="text-[0.875rem] font-medium text-ink tabular-nums" data-numeric>
               {item.value}
             </span>
-            {item.meta ? <span className="text-[0.6875rem]">{item.meta}</span> : null}
+            {item.meta ? <span className="text-[0.75rem]">{item.meta}</span> : null}
           </dd>
         </div>
       ))}
@@ -93,7 +93,7 @@ export function DefinitionList({
 /** Keyboard key glyph, used in the timeline's keyboard hint. */
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded-xs border border-line-strong border-b-2 bg-surface px-1 font-mono text-[0.6875rem] text-ink-muted">
+    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded-xs border border-line-strong border-b-2 bg-surface px-1 font-mono text-[0.75rem] text-ink-muted">
       {children}
     </kbd>
   );

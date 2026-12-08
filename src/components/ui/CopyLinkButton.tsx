@@ -56,7 +56,7 @@ export function CopyLinkButton({
           value={manualUrl}
           aria-label="Link to this projection"
           onFocus={(event) => event.currentTarget.select()}
-          className="w-full max-w-md rounded-sm border border-line-control bg-surface px-2 py-1 text-[0.8125rem] text-ink"
+          className="w-full max-w-md rounded-sm border border-line-control bg-surface px-2 py-1 text-[0.875rem] text-ink"
         />
       ) : null}
       <LiveRegion>{COPY_MESSAGES[status]}</LiveRegion>

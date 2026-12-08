@@ -70,7 +70,7 @@ export function SegmentedControl<T extends string>({
     <div className={cn('flex flex-col gap-1.5', className)}>
       <span
         id={`${groupId}-label`}
-        className={cn('text-[0.8125rem] font-medium text-ink', labelHidden && 'sr-only-abs')}
+        className={cn('text-[0.875rem] font-medium text-ink', labelHidden && 'sr-only-abs')}
       >
         {label}
       </span>
@@ -131,7 +131,7 @@ export function SegmentedControl<T extends string>({
                   'relative inline-flex flex-1 items-center justify-center whitespace-nowrap',
                   'rounded-sm font-medium transition-colors duration-100',
                   'disabled:pointer-events-none disabled:opacity-45',
-                  size === 'sm' ? 'h-7 px-2.5 text-[0.75rem]' : 'h-8 px-3 text-[0.8125rem]',
+                  size === 'sm' ? 'h-7 px-2.5 text-[0.75rem]' : 'h-8 px-3 text-[0.875rem]',
                   checked ? 'text-ink' : 'text-ink-subtle hover:text-ink',
                 )}
               >

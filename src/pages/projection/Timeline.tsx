@@ -1,7 +1,7 @@
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { Card, CardBody, CardHeader, DefinitionList, LiveRegion, Slider } from '@/components/ui';
 import type { ProjectionResult } from '@/engine/types';
-import { formatAgeMonths, formatMoney, formatPercent } from '@/lib/format';
+import { formatAgeMonths, formatMoney, formatPercent, formatMonth } from '@/lib/format';
 import { SERIES } from '@/theme/series';
 import { nextAgeInMonths, readoutAt, timelineMarks, type TimelineReadout } from './timelineState';
 
@@ -62,8 +62,10 @@ export function Timeline({ result, ageInMonths, onAgeChange }: TimelineProps) {
           min={min}
           max={max}
           step={1}
-          valueLabel={readout ? `Age ${formatAgeMonths(ageInMonths)}, ${readout.month}` : undefined}
-          readout={readout ? `Age ${formatAgeMonths(ageInMonths)} · ${readout.month}` : null}
+          valueLabel={
+            readout ? `Age ${formatAgeMonths(ageInMonths)}, ${formatMonth(readout.month)}` : undefined
+          }
+          readout={readout ? `Age ${formatAgeMonths(ageInMonths)} · ${formatMonth(readout.month)}` : null}
           minLabel={result.input.startAge}
           maxLabel={result.input.endAge}
           ticks={marks.length > 0 ? marks : undefined}
@@ -98,7 +100,7 @@ function ReadoutPanel({ readout }: { readout: TimelineReadout }) {
   return (
     <div className="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
       <section aria-label="Balances" className="flex flex-col gap-1">
-        <h4 className="text-[0.8125rem] font-semibold text-ink">Balances</h4>
+        <h4 className="text-[0.875rem] font-semibold text-ink">Balances</h4>
         <DefinitionList
           items={[
             ...balanceItems.map(({ key, value }) => ({
@@ -112,9 +114,9 @@ function ReadoutPanel({ readout }: { readout: TimelineReadout }) {
       </section>
 
       <section aria-label="Rates this month" className="flex flex-col gap-1">
-        <h4 className="text-[0.8125rem] font-semibold text-ink">Rates this month</h4>
+        <h4 className="text-[0.875rem] font-semibold text-ink">Rates this month</h4>
         {readout.contributionRate === null || !allocationShares ? (
-          <p className="text-[0.8125rem] text-ink-muted">No wages subject to CPF this month.</p>
+          <p className="text-[0.875rem] text-ink-muted">No wages subject to CPF this month.</p>
         ) : (
           <DefinitionList
             items={[
@@ -134,7 +136,7 @@ function ReadoutPanel({ readout }: { readout: TimelineReadout }) {
 
         {readout.voluntaryRefund ? (
           <>
-            <h4 className="mt-3 text-[0.8125rem] font-semibold text-ink">Voluntary refund this month</h4>
+            <h4 className="mt-3 text-[0.875rem] font-semibold text-ink">Voluntary refund this month</h4>
             <DefinitionList
               items={[
                 { term: 'Paid back into CPF', value: formatMoney(readout.voluntaryRefund.refunded) },
@@ -148,7 +150,7 @@ function ReadoutPanel({ readout }: { readout: TimelineReadout }) {
 
         {readout.bonus ? (
           <>
-            <h4 className="mt-3 text-[0.8125rem] font-semibold text-ink">Bonus this month</h4>
+            <h4 className="mt-3 text-[0.875rem] font-semibold text-ink">Bonus this month</h4>
             <DefinitionList
               items={[
                 { term: 'Bonus paid', value: formatMoney(readout.bonus.paid) },
@@ -159,7 +161,7 @@ function ReadoutPanel({ readout }: { readout: TimelineReadout }) {
           </>
         ) : null}
 
-        <h4 className="mt-3 text-[0.8125rem] font-semibold text-ink">Accrued interest</h4>
+        <h4 className="mt-3 text-[0.875rem] font-semibold text-ink">Accrued interest</h4>
         {housing ? (
           <DefinitionList
             items={[
@@ -173,7 +175,7 @@ function ReadoutPanel({ readout }: { readout: TimelineReadout }) {
             ]}
           />
         ) : (
-          <p className="text-[0.8125rem] text-ink-muted">No CPF used for housing by this age.</p>
+          <p className="text-[0.875rem] text-ink-muted">No CPF used for housing by this age.</p>
         )}
       </section>
     </div>

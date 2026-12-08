@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Card, CardBody, CardHeader, SourceLink } from '@/components/ui';
 import type { ProjectionResult } from '@/engine/types';
-import { formatAgeMonths, formatMoney } from '@/lib/format';
+import { formatAgeMonths, formatMoney, formatMonth } from '@/lib/format';
 
 /**
  * Where the sale price went, in the order CPF Board applies it: the loan,
@@ -47,7 +47,7 @@ export const SaleSummary = memo(function SaleSummary({ result }: { result: Proje
     <Card>
       <CardHeader
         as="h3"
-        title={`Sale at ${formatAgeMonths(month.ageInMonths)} (${month.month})`}
+        title={`Sale at ${formatAgeMonths(month.ageInMonths)} (${formatMonth(month.month)})`}
         description="The sale price is applied in this order. CPF refunds go to the Ordinary Account, or from 55 to the Retirement Account first."
       />
       <CardBody className="flex flex-col gap-3">
@@ -57,8 +57,8 @@ export const SaleSummary = memo(function SaleSummary({ result }: { result: Proje
               key={row.label}
               className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-0.5 border-b border-line py-1.5 last:border-0"
             >
-              <dt className="whitespace-pre text-[0.8125rem] text-ink-muted">{row.label}</dt>
-              <dd className="text-right text-[0.8125rem] font-medium text-ink tabular-nums" data-numeric>
+              <dt className="whitespace-pre text-[0.875rem] text-ink-muted">{row.label}</dt>
+              <dd className="text-right text-[0.875rem] font-medium text-ink tabular-nums" data-numeric>
                 {row.value}
               </dd>
               {row.note ? (
@@ -68,7 +68,7 @@ export const SaleSummary = memo(function SaleSummary({ result }: { result: Proje
           ))}
         </dl>
         {bought?.kind === 'property-purchased' ? (
-          <p className="text-[0.8125rem] text-ink-muted">
+          <p className="text-[0.875rem] text-ink-muted">
             The next home is bought the same month: {formatMoney(dollars(bought.fromOrdinaryAccount))} from
             the Ordinary Account, {formatMoney(dollars(bought.fromCash))} in cash, and a loan of{' '}
             {formatMoney(dollars(bought.loanPrincipal))}.
