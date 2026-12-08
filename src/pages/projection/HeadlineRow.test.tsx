@@ -2,7 +2,6 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { projectDraft } from '@/engine/project';
 import { formatMoney } from '@/lib/format';
-import { CURRENT_RULE_SET } from '@/rules';
 import { DEFAULT_FORM, toDraft, type FormValues } from './form';
 import { HeadlineRow } from './HeadlineRow';
 import { headlineFigures, retirementSumContext } from './headlineFigures';
@@ -67,9 +66,9 @@ describe('headline figures', () => {
 });
 
 describe('HeadlineRow', () => {
-  it('renders three tiles with source links and the rules stamp', () => {
+  it('renders three tiles with source links, leaving the rules stamp to the header', () => {
     const result = project(HDB);
-    const html = renderToString(<HeadlineRow result={result} ruleSet={CURRENT_RULE_SET} />);
+    const html = renderToString(<HeadlineRow result={result} />);
     const t = text(html);
     expect(t).toContain('Projected balances at 65');
     expect(t).toContain(formatMoney(headlineFigures(result).total));
@@ -78,13 +77,13 @@ describe('HeadlineRow', () => {
     expect(t).toContain('Accrued interest owed if sold at 65');
     expect(t).toContain(formatMoney(headlineFigures(result).accruedInterest));
     expect(html.match(/target="_blank"/g)?.length).toBeGreaterThanOrEqual(2);
-    expect(t.match(/Rules as at/g)).toHaveLength(1);
+    expect(t).not.toContain('Rules as at');
   });
 
   it('shows a zero accrued interest as a sentence, not a tile', () => {
-    const t = text(renderToString(<HeadlineRow result={project(DEFAULT_FORM)} ruleSet={CURRENT_RULE_SET} />));
+    const t = text(renderToString(<HeadlineRow result={project(DEFAULT_FORM)} />));
     expect(t).not.toContain('Accrued interest owed');
     expect(t).toContain('No CPF used for housing in this projection');
-    expect(t.match(/Rules as at/g)).toHaveLength(1);
+    expect(t).not.toContain('Rules as at');
   });
 });

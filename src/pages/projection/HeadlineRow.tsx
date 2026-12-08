@@ -1,9 +1,8 @@
 import { memo } from 'react';
-import { Money, SourceLink, StatTile } from '@/components/ui';
-import { RulesStamp } from '@/components/layout/RulesStamp';
+import { Disclosure, Money, SourceLink, StatTile } from '@/components/ui';
 import type { ProjectionResult } from '@/engine/types';
 import { formatMoney } from '@/lib/format';
-import type { FigureBasis, RuleSet } from '@/rules';
+import type { FigureBasis } from '@/rules';
 import { SERIES } from '@/theme/series';
 import { headlineFigures, retirementSumContext } from './headlineFigures';
 
@@ -20,22 +19,24 @@ import { headlineFigures, retirementSumContext } from './headlineFigures';
  * the tool describes a projection and suggests no course of action.
  */
 
-const BASIS_NOTE: Record<FigureBasis, string | null> = {
+/** `flag` stays beside the figure; `detail` opens under "How this is worked out". */
+const BASIS_NOTE: Record<FigureBasis, { flag: string; detail: string } | null> = {
   published: null,
-  assumed: 'This sum is not yet published; it is carried forward at the stated escalation assumption.',
-  'before-published': 'This sum is the earliest one CPF Board publishes, applied to an earlier year.',
+  assumed: {
+    flag: 'That sum is assumed.',
+    detail: 'This sum is not yet published; it is carried forward at the stated escalation assumption.',
+  },
+  'before-published': {
+    flag: 'That sum is from a later year.',
+    detail: 'This sum is the earliest one CPF Board publishes, applied to an earlier year.',
+  },
 };
 
 /** Memoised: its props only change when the projection does, not on every keystroke. */
-export const HeadlineRow = memo(function HeadlineRow({
-  result,
-  ruleSet,
-}: {
-  result: ProjectionResult;
-  ruleSet: RuleSet;
-}) {
+export const HeadlineRow = memo(function HeadlineRow({ result }: { result: ProjectionResult }) {
   const figures = headlineFigures(result);
   const { at55 } = figures;
+  const basis = at55 ? BASIS_NOTE[at55.basis] : null;
 
   return (
     <section aria-labelledby="headline-heading" className="flex min-w-0 flex-col gap-3">
@@ -63,7 +64,15 @@ export const HeadlineRow = memo(function HeadlineRow({
               <>
                 Part of the {formatMoney(at55.total)} held across all accounts at 55.{' '}
                 {retirementSumContext(at55.retirementAccount, at55.fullRetirementSum, at55.year)}
-                {BASIS_NOTE[at55.basis] ? <> {BASIS_NOTE[at55.basis]}</> : null}
+                {basis ? (
+                  <>
+                    {' '}
+                    {basis.flag}
+                    <Disclosure title="How this is worked out" className="border-0">
+                      {basis.detail}
+                    </Disclosure>
+                  </>
+                ) : null}
               </>
             }
             source={<SourceLink sourceId="fullRetirementSum" variant="chip" />}
@@ -86,8 +95,6 @@ export const HeadlineRow = memo(function HeadlineRow({
           No CPF used for housing in this projection, so no accrued interest is owed on a sale.
         </p>
       )}
-      {/* One stamp for the row, not one per tile. */}
-      <RulesStamp compact ruleSet={ruleSet} from={result.input.startMonth} />
     </section>
   );
 });
