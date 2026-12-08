@@ -8,9 +8,9 @@ import { collapse } from '@/theme/motion';
  *
  * The workhorse of dense numerical output: the headline figure stays in view
  * and the working behind it opens beneath. The spec is explicit that the
- * assumptions panel is visible rather than hidden behind a link, so do not use
- * this to tuck assumptions away — use it for *derivations* the user may or may
- * not want to follow.
+ * assumptions are visible rather than hidden behind a link, so do not use this
+ * to tuck assumptions away — use it for *derivations* and long reference tables
+ * the user may or may not want to follow.
  *
  * A real `<button aria-expanded>` controlling a region, rather than a native
  * `<details>`, so the body can animate its height and the open state can be
@@ -26,6 +26,8 @@ export interface DisclosureProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   className?: string;
+  /** Classes for the body, when the default inset and muted text do not suit it. */
+  contentClassName?: string;
   children: ReactNode;
 }
 
@@ -36,6 +38,7 @@ export function Disclosure({
   open: controlledOpen,
   onOpenChange,
   className,
+  contentClassName,
   children,
 }: DisclosureProps) {
   const id = useId();
@@ -98,7 +101,7 @@ export function Disclosure({
             exit={reduceMotion ? undefined : 'hidden'}
             className="overflow-hidden"
           >
-            <div className="pb-4 pl-6 text-sm text-ink-muted">{children}</div>
+            <div className={cn('pb-4 pl-6 text-sm text-ink-muted', contentClassName)}>{children}</div>
           </motion.div>
         ) : null}
       </AnimatePresence>

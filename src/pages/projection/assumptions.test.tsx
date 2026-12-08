@@ -163,8 +163,20 @@ describe('assumptions group', () => {
 describe('AssumptionsPanel', () => {
   const result = project(DEFAULT_FORM);
 
-  it('is visible by default and links its sources', () => {
-    const html = renderToString(<AssumptionsPanel result={result} />);
+  it('shows the assumptions while the rule tables are closed, naming the sets inside', () => {
+    const text = renderToString(<AssumptionsPanel result={result} />)
+      .replace(/<!-- -->/g, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    expect(text).toContain('Salary growth (yours)');
+    expect(text.match(/\(assumed\)/g)).toHaveLength(2);
+    expect(text).toContain('CPF rule tables');
+    expect(text).toContain('Rules as at 1 January 2026 and 1 January 2027');
+    expect(text).not.toContain('Ordinary Wage ceiling');
+  });
+
+  it('links its sources', () => {
+    const html = renderToString(<AssumptionsPanel result={result} defaultRulesOpen />);
     expect(html).toContain('Assumptions and sources');
     expect(html).not.toMatch(/<details/);
     expect(html).toContain(source(CURRENT_RULE_SET.contributionRates.sourceId).url.replace(/&/g, '&amp;'));
@@ -176,7 +188,7 @@ describe('AssumptionsPanel', () => {
 
   it('shows every rule set oldest first, the first in full and later ones as changes', () => {
     expect(result.ruleSetIds).toEqual(['sg-cpf-2026-01', 'sg-cpf-2027-01']);
-    const text = renderToString(<AssumptionsPanel result={result} />)
+    const text = renderToString(<AssumptionsPanel result={result} defaultRulesOpen />)
       .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ');
     expect(text).toContain('This projection uses 2 rule sets');
@@ -198,7 +210,7 @@ describe('AssumptionsPanel', () => {
   it('shows one rule set for a link pinned to 2026', () => {
     const pinned = projectDraft({ ...toDraft(DEFAULT_FORM, '2026-10'), rulesAsAt: 'sg-cpf-2026-01' });
     if (!pinned.ok) throw new Error('should project');
-    const html = renderToString(<AssumptionsPanel result={pinned.result} />);
+    const html = renderToString(<AssumptionsPanel result={pinned.result} defaultRulesOpen />);
     expect(html).not.toContain('rule sets');
     expect(html).not.toContain('CPF rules as at 1 January 2027');
   });
