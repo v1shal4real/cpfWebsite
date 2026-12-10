@@ -30,7 +30,7 @@ import { formatMoneyCompact } from '@/lib/format';
 import { BALANCE_SERIES, SERIES } from '@/theme/series';
 import { AGE_55, ageTicks, chartPoints, comparisonPoints, scenarioBKey, yearlyRows } from './balanceData';
 import { BalanceTable, ComparisonTable } from './BalanceTables';
-import { age55Milestone } from './milestones';
+import { age55Milestone, milestones } from './milestones';
 
 /**
  * OA, SA, MA and RA balances over age, with the age-55 transition marked and
@@ -66,6 +66,25 @@ const SCENARIO_STYLES = [
   { label: 'Scenario B: dashed', dash: SECONDARY_DASH },
 ];
 
+/** A milestone's number on its line, in a small disc that hides the dashes behind it. */
+function MarkerNumber({ x, y, value }: { x: number; y: number; value: number }) {
+  return (
+    <g aria-hidden="true">
+      <circle cx={x} cy={y} r={8} fill="var(--surface)" stroke="var(--line-control)" />
+      <text
+        x={x}
+        y={y}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize={CHART_FONT_SIZE}
+        fill="var(--ink)"
+      >
+        {value}
+      </text>
+    </g>
+  );
+}
+
 export function BalanceChart({ result, cursorAgeInMonths, onHoverAge, compare }: BalanceChartProps) {
   const rowsA = yearlyRows(compare ? compare.resultA : result);
   const rowsB = compare ? yearlyRows(compare.resultB) : [];
@@ -77,6 +96,9 @@ export function BalanceChart({ result, cursorAgeInMonths, onHoverAge, compare }:
 
   const milestoneA = age55Milestone(compare ? compare.resultA : result);
   const milestoneB = compare ? age55Milestone(compare.resultB) : undefined;
+  // One scenario: every milestone, numbered on the chart and explained below
+  // it. Two scenarios share the chart, so only the age-55 change is marked.
+  const marks = compare ? [] : milestones(result).filter((m) => m.age >= startAge && m.age <= endAge);
 
   const summary = [
     `Projected Ordinary, Special, MediSave and Retirement Account balances from age ${startAge} to ${endAge}`,
@@ -96,7 +118,21 @@ export function BalanceChart({ result, cursorAgeInMonths, onHoverAge, compare }:
         </div>
       }
       notes={
-        shows55 && milestoneA ? (
+        !compare && marks.length > 0 ? (
+          <ol className="flex flex-col gap-1.5">
+            {marks.map((mark, index) => (
+              <li key={`${mark.kind}-${mark.ageInMonths}`} className="flex gap-2">
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 flex size-4.5 shrink-0 items-center justify-center rounded-full border border-line-control text-[0.75rem] font-medium text-ink"
+                >
+                  {index + 1}
+                </span>
+                <span>{mark.text}</span>
+              </li>
+            ))}
+          </ol>
+        ) : shows55 && milestoneA ? (
           compare ? (
             <ul className="flex flex-col gap-1">
               <li>
@@ -117,7 +153,7 @@ export function BalanceChart({ result, cursorAgeInMonths, onHoverAge, compare }:
         compare ? (
           <ComparisonTable rowsA={rowsA} rowsB={rowsB} visible={visible} />
         ) : (
-          <BalanceTable rows={rowsA} visible={visible} />
+          <BalanceTable rows={rowsA} visible={visible} milestones={marks} />
         )
       }
     >
@@ -169,7 +205,23 @@ export function BalanceChart({ result, cursorAgeInMonths, onHoverAge, compare }:
               )
             }
           />
-          {shows55 ? (
+          {/* Recharts reads reference lines as direct children, so they are mapped here. */}
+          {marks.map((mark, index) => (
+            <ReferenceLine
+              key={`${mark.kind}-${mark.ageInMonths}`}
+              x={mark.ageInMonths / 12}
+              {...referenceLineProps}
+              label={(props: { viewBox?: { x?: number; y?: number } }) => (
+                <MarkerNumber
+                  x={props.viewBox?.x ?? 0}
+                  // Every other number sits lower, so marks a year apart on a phone stay apart.
+                  y={(props.viewBox?.y ?? 0) + (index % 2 === 0 ? 10 : 30)}
+                  value={index + 1}
+                />
+              )}
+            />
+          ))}
+          {compare && shows55 ? (
             <ReferenceLine
               x={AGE_55}
               {...referenceLineProps}

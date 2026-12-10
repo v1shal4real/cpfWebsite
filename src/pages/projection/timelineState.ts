@@ -1,4 +1,4 @@
-import type { AccountAmounts, ProjectionMonth, ProjectionResult } from '@/engine/types';
+import type { AccountAmounts, ProjectionEvent, ProjectionMonth, ProjectionResult } from '@/engine/types';
 
 /**
  * The timeline's pure parts: keyboard stepping and the readout at an age.
@@ -69,23 +69,34 @@ export interface TimelineReadout {
   } | null;
 }
 
+/** The words on the timeline for each event, or null for one it does not mark. */
+function markLabel(event: ProjectionEvent): string | null {
+  switch (event.kind) {
+    case 'property-purchased':
+      return event.afterSale ? 'Next home bought' : 'Home bought';
+    case 'property-sold':
+      return 'Home sold';
+    case 'voluntary-housing-refund':
+      return 'Voluntary housing refund';
+    case 'age-55-transition':
+      return 'Age 55: Retirement Account formed';
+    case 'basic-healthcare-sum-reached':
+      return 'Basic Healthcare Sum reached';
+    case 'full-retirement-sum-reached':
+      return 'Full Retirement Sum reached';
+    case 'housing-loan-cleared':
+      return 'Housing loan repaid';
+    default:
+      return null;
+  }
+}
+
 /** Marks for the timeline: the moments a projection changes course, by age in months. */
 export function timelineMarks(result: ProjectionResult): { value: number; label: string }[] {
   const marks: { value: number; label: string }[] = [];
   for (const month of result.months) {
     for (const event of month.events) {
-      const label =
-        event.kind === 'property-purchased'
-          ? event.afterSale
-            ? 'Next home bought'
-            : 'Home bought'
-          : event.kind === 'voluntary-housing-refund'
-            ? 'Voluntary housing refund'
-            : event.kind === 'property-sold'
-              ? 'Home sold'
-              : event.kind === 'age-55-transition'
-                ? 'Age 55: Retirement Account formed'
-                : null;
+      const label = markLabel(event);
       if (label) marks.push({ value: month.ageInMonths, label });
     }
   }

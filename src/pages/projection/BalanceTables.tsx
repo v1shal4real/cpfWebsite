@@ -1,8 +1,9 @@
 import { Fragment } from 'react';
 import { TBody, THead, Table, Td, Th, Tr } from '@/components/ui';
-import { formatMoney, formatMoneyDelta } from '@/lib/format';
+import { formatAgeMonths, formatMoney, formatMoneyDelta } from '@/lib/format';
 import { BALANCE_SERIES, SERIES } from '@/theme/series';
 import { ACCOUNT_OF, AGE_55, unionAges, type YearRow } from './balanceData';
+import type { Milestone } from './milestones';
 
 /**
  * The balance chart's tabular alternatives: one scenario by year, or two
@@ -48,7 +49,17 @@ const totalOrAccount = (row: YearRow | undefined, id: string) =>
       ? row.total
       : row.balances[ACCOUNT_OF[id as keyof typeof ACCOUNT_OF]];
 
-export function BalanceTable({ rows, visible }: TableViewProps & { rows: readonly YearRow[] }) {
+/**
+ * One scenario by year. Milestones get their own column, as text, so the table
+ * says everything the numbered marks on the chart do.
+ */
+export function BalanceTable({
+  rows,
+  visible,
+  milestones = [],
+}: TableViewProps & { rows: readonly YearRow[]; milestones?: readonly Milestone[] }) {
+  const byAge = new Map<number, Milestone[]>();
+  for (const mark of milestones) byAge.set(mark.age, [...(byAge.get(mark.age) ?? []), mark]);
   return (
     <Table
       caption="Projected account balances by age"
@@ -65,6 +76,7 @@ export function BalanceTable({ rows, visible }: TableViewProps & { rows: readonl
               <ColumnHeading {...column} />
             </Th>
           ))}
+          {milestones.length > 0 ? <Th>Milestone</Th> : null}
         </tr>
       </THead>
       <TBody>
@@ -74,6 +86,13 @@ export function BalanceTable({ rows, visible }: TableViewProps & { rows: readonl
             {COLUMNS.map((column) => (
               <MoneyCell key={column.id} value={totalOrAccount(row, column.id)} />
             ))}
+            {milestones.length > 0 ? (
+              <Td className="min-w-48 whitespace-normal">
+                {(byAge.get(row.age) ?? [])
+                  .map((mark) => `${mark.label} (${formatAgeMonths(mark.ageInMonths)})`)
+                  .join('; ')}
+              </Td>
+            ) : null}
           </Tr>
         ))}
       </TBody>

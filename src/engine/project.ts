@@ -288,6 +288,11 @@ export function project(input: ProjectionInput): ProjectionResult {
   let caps: YearCaps | undefined;
   // Recorded once, the first month MediSave reaches the Basic Healthcare Sum.
   let basicHealthcareSumReached = false;
+  // Recorded once, the first month after 55 the Retirement Account holds the
+  // FRS. A projection starting past 55 at or above it has nothing to cross.
+  let fullRetirementSumReached =
+    input.startAge * MONTHS_PER_YEAR > AGE_55_IN_MONTHS &&
+    input.openingBalances.retirement >= fullRetirementSum;
   // The housing loan, drawn in the month the member reaches the purchase age.
   // A purchase with no loan, or none in the projection, never draws one.
   // A purchase age before the start age is rejected by `validate.ts`; given
@@ -508,7 +513,8 @@ export function project(input: ProjectionInput): ProjectionResult {
     let closingBalances = capped.balances;
 
     // Events in the order they happen within the month: the purchase or the
-    // loan instalment, then the MediSave cap, then the age-55 transition.
+    // loan instalment, then the MediSave cap, then the age-55 transition, then
+    // the Retirement Account reaching the FRS.
     const events: ProjectionEvent[] = [];
     if (sale) {
       events.push({ kind: 'property-sold', ...sale });
@@ -566,6 +572,7 @@ export function project(input: ProjectionInput): ProjectionResult {
       });
       retirementTransfers = difference(transition.balances, closingBalances);
       closingBalances = transition.balances;
+      fullRetirementSumReached = transition.fullRetirementSumSetAside;
       events.push({
         kind: 'age-55-transition',
         transferredFromSpecial: transition.transferredFromSpecial,
@@ -583,6 +590,18 @@ export function project(input: ProjectionInput): ProjectionResult {
       const closure = closeSpecialAccount(ruleSet, closingBalances, fullRetirementSum);
       retirementTransfers = difference(closure.balances, closingBalances);
       closingBalances = closure.balances;
+    }
+    if (
+      !fullRetirementSumReached &&
+      ageInMonths > AGE_55_IN_MONTHS &&
+      closingBalances.retirement >= fullRetirementSum
+    ) {
+      fullRetirementSumReached = true;
+      events.push({
+        kind: 'full-retirement-sum-reached',
+        fullRetirementSum,
+        retirementAccount: closingBalances.retirement,
+      });
     }
 
     months.push({

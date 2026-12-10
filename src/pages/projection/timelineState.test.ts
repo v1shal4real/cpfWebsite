@@ -94,13 +94,15 @@ describe('timeline marks and the refund readout', () => {
     salePrice: 800_000,
   });
 
-  it('marks the purchase, the refund, age 55 and the sale, in order', () => {
+  it('marks the purchase, the refund, the sale, age 55 and the milestones after, in order', () => {
     expect(timelineMarks(result)).toEqual([
       { value: 32 * 12, label: 'Home bought' },
       { value: 40 * 12, label: 'Voluntary housing refund' },
       { value: 50 * 12, label: 'Home sold' },
       { value: 55 * 12, label: 'Age 55: Retirement Account formed' },
+      { value: expect.any(Number), label: 'Basic Healthcare Sum reached' },
     ]);
+    expect(timelineMarks(result).at(-1)!.value).toBeGreaterThan(55 * 12);
   });
 
   it('shows what the refund did in its month, and nothing the month after', () => {
