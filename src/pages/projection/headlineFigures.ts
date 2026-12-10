@@ -25,6 +25,19 @@ export function retirementSumContext(
   return `${formatMoney(Math.abs(gap))} ${gap > 0 ? 'above' : 'below'} ${sum}.`;
 }
 
+/** `flag` stays beside the figure; `detail` opens under "How this is worked out". */
+export const BASIS_NOTE: Record<FigureBasis, { flag: string; detail: string } | null> = {
+  published: null,
+  assumed: {
+    flag: 'That sum is assumed.',
+    detail: 'This sum is not yet published; it is carried forward at the stated escalation assumption.',
+  },
+  'before-published': {
+    flag: 'That sum is from a later year.',
+    detail: 'This sum is the earliest one CPF Board publishes, applied to an earlier year.',
+  },
+};
+
 export interface HeadlineFigures {
   at55: {
     total: number;

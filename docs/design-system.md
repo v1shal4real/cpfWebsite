@@ -162,6 +162,17 @@ visitor.
 The design system preview is served at `/design-system` in development builds
 only, and is dropped from the production bundle.
 
+## Export
+
+`ExportPanel` saves the projection as a PNG or, through the browser's print
+window, as a PDF. Both render the same `ExportSheet`, always in the light theme
+(`.light-scope`).
+
+An export must carry the assumptions and the rules-as-at date. The exporters
+take only an `ExportDocument`, whose constructor is private, and
+`ExportDocument.build` throws rather than produce one without them. Add new
+export content there, not in an exporter.
+
 ## Component inventory
 
 | Component                                                            | File                      | Notes                                        |

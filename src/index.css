@@ -22,7 +22,9 @@
        colours. They always ship with an icon or a label, never colour alone.
 --------------------------------------------------------------------------- */
 
-:root {
+:root,
+/* An element that must stay light inside the dark theme, such as an export sheet. */
+.light-scope {
   color-scheme: light;
 
   /* Surfaces — warm neutral, low chroma, so data hues stay dominant */
@@ -298,6 +300,38 @@
     clip-path: inset(50%);
     white-space: nowrap;
     border-width: 0;
+  }
+}
+
+/* Printing an export: the page steps aside and only the export sheet prints. */
+#export-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html[data-printing] body > :not(#export-print-root) {
+    display: none !important;
+  }
+
+  html[data-printing] #export-print-root {
+    display: block;
+  }
+
+  /* The sheet is always light, so the page behind it is too, in any theme. */
+  html[data-printing],
+  html[data-printing] body {
+    background: #fff !important;
+  }
+
+  /* Backgrounds and line colours are part of the sheet: do not let print strip them. */
+  #export-print-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
 

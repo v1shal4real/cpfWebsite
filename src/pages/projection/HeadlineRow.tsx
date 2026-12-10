@@ -2,9 +2,8 @@ import { memo } from 'react';
 import { Disclosure, Money, SourceLink, StatTile } from '@/components/ui';
 import type { ProjectionResult } from '@/engine/types';
 import { formatMoney } from '@/lib/format';
-import type { FigureBasis } from '@/rules';
 import { SERIES } from '@/theme/series';
-import { headlineFigures, retirementSumContext } from './headlineFigures';
+import { BASIS_NOTE, headlineFigures, retirementSumContext } from './headlineFigures';
 
 /**
  * The headline row: the projected total, the Retirement Account at 55 against
@@ -18,19 +17,6 @@ import { headlineFigures, retirementSumContext } from './headlineFigures';
  * "above" or "below" with the amount, never as good, bad, short or on track:
  * the tool describes a projection and suggests no course of action.
  */
-
-/** `flag` stays beside the figure; `detail` opens under "How this is worked out". */
-const BASIS_NOTE: Record<FigureBasis, { flag: string; detail: string } | null> = {
-  published: null,
-  assumed: {
-    flag: 'That sum is assumed.',
-    detail: 'This sum is not yet published; it is carried forward at the stated escalation assumption.',
-  },
-  'before-published': {
-    flag: 'That sum is from a later year.',
-    detail: 'This sum is the earliest one CPF Board publishes, applied to an earlier year.',
-  },
-};
 
 /** Memoised: its props only change when the projection does, not on every keystroke. */
 export const HeadlineRow = memo(function HeadlineRow({ result }: { result: ProjectionResult }) {
