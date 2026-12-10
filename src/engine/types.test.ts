@@ -87,6 +87,7 @@ describe('ProjectionEvent', () => {
       overflowTo: nothing,
     },
     { kind: 'housing-loan-cleared', principal: 0, instalmentsPaid: 0, totalInterestPaid: 0 },
+    { kind: 'full-retirement-sum-reached', fullRetirementSum: 0, retirementAccount: 0 },
     {
       kind: 'property-sold',
       salePrice: 0,
@@ -134,6 +135,8 @@ describe('ProjectionEvent', () => {
           return 'Basic Healthcare Sum reached';
         case 'housing-loan-cleared':
           return 'housing loan cleared';
+        case 'full-retirement-sum-reached':
+          return 'Full Retirement Sum reached';
         case 'property-sold':
           return 'property sold';
         case 'voluntary-housing-refund':
@@ -150,6 +153,7 @@ describe('ProjectionEvent', () => {
       'age 55 transition',
       'Basic Healthcare Sum reached',
       'housing loan cleared',
+      'Full Retirement Sum reached',
       'property sold',
       'voluntary housing refund',
     ]);

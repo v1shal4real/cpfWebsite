@@ -424,6 +424,19 @@ export type ProjectionEvent =
       overflowTo: AccountAmounts;
     }
   | {
+      /**
+       * The first month after 55 that the Retirement Account holds the
+       * member's Full Retirement Sum, when it did not at 55. Recorded once: a
+       * Retirement Account formed at the FRS is already marked by the age-55
+       * transition, and one that starts above it never crosses it.
+       */
+      kind: 'full-retirement-sum-reached';
+      /** The cohort's Full Retirement Sum, fixed at 55. */
+      fullRetirementSum: Cents;
+      /** The Retirement Account at the end of that month. */
+      retirementAccount: Cents;
+    }
+  | {
       /** The month the last instalment clears the loan. */
       kind: 'housing-loan-cleared';
       /** What was borrowed. */

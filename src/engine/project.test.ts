@@ -623,6 +623,61 @@ describe('age-55 transition through the loop', () => {
   });
 });
 
+describe('Full Retirement Sum reached after 55', () => {
+  const reachedIn = (result: ReturnType<typeof project>) =>
+    result.months.flatMap((month) =>
+      month.events
+        .filter((event) => event.kind === 'full-retirement-sum-reached')
+        .map((event) => ({ month, event })),
+    );
+
+  it('is recorded once, the first month after 55 the Retirement Account holds the FRS', () => {
+    // Small balances at 54: the Retirement Account is formed below the FRS,
+    // then contributions and interest carry it over.
+    const result = project(
+      input({
+        startAge: 54,
+        endAge: 65,
+        openingBalances: { ordinary: 5_000_000, special: 15_000_000, medisave: 5_000_000, retirement: 0 },
+      }),
+    );
+    const transition = result.months.flatMap((m) => m.events).find((e) => e.kind === 'age-55-transition');
+    expect(transition?.kind === 'age-55-transition' && transition.fullRetirementSumSetAside).toBe(false);
+
+    const reached = reachedIn(result);
+    expect(reached).toHaveLength(1);
+    const { month, event } = reached[0]!;
+    if (event.kind !== 'full-retirement-sum-reached') throw new Error('wrong kind');
+    expect(month.ageInMonths).toBeGreaterThan(55 * 12);
+    expect(event.retirementAccount).toBe(month.closingBalances.retirement);
+    expect(event.retirementAccount).toBeGreaterThanOrEqual(event.fullRetirementSum);
+    const before = result.months[result.months.indexOf(month) - 1]!;
+    expect(before.closingBalances.retirement).toBeLessThan(event.fullRetirementSum);
+  });
+
+  it('is not recorded when the FRS was set aside at 55', () => {
+    const result = project(
+      input({
+        startAge: 54,
+        endAge: 65,
+        openingBalances: { ordinary: 10_000_000, special: 15_000_000, medisave: 5_000_000, retirement: 0 },
+      }),
+    );
+    expect(reachedIn(result)).toEqual([]);
+  });
+
+  it('is not recorded when the projection starts past 55 already holding the FRS', () => {
+    const result = project(
+      input({
+        startAge: 60,
+        endAge: 65,
+        openingBalances: { ordinary: 0, special: 0, medisave: 5_000_000, retirement: 40_000_000 },
+      }),
+    );
+    expect(reachedIn(result)).toEqual([]);
+  });
+});
+
 describe('housing loan through the loop', () => {
   /** Bought at 32 for $500,000, $100,000 down and $400,000 borrowed. */
   const housing = (loan: LoanTerms): HousingPlan => ({
