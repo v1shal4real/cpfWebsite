@@ -303,6 +303,22 @@
   }
 }
 
+/* The balance chart's lines from before a change, fading out (KAN-67). Under
+   reduced motion the rule below cuts this to nothing, so they vanish at once. */
+@keyframes ghost-fade {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.balance-ghost {
+  animation: ghost-fade 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
 /* Printing an export: the page steps aside and only the export sheet prints. */
 #export-print-root {
   display: none;

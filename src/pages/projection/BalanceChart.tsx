@@ -25,17 +25,27 @@ import {
   seriesLineProps,
   CHART_FONT_SIZE,
 } from '@/components/chart';
+import { useEffect, useState } from 'react';
 import type { ProjectionResult } from '@/engine/types';
+import { LiveRegion } from '@/components/ui';
 import { formatMoneyCompact } from '@/lib/format';
 import { BALANCE_SERIES, SERIES } from '@/theme/series';
 import { AGE_55, ageTicks, chartPoints, comparisonPoints, scenarioBKey, yearlyRows } from './balanceData';
 import { BalanceTable, ComparisonTable } from './BalanceTables';
 import { age55Milestone, milestones } from './milestones';
+import { projectionChange } from './projectionChange';
 
 /**
  * OA, SA, MA and RA balances over age, with the age-55 transition marked and
  * a yearly table as the alternative view. With a scenario B, both scenarios
  * share the chart: colour stays with the account, and B is drawn dashed.
+ *
+ * When the inputs change, the lines before the change stay on as faint dashed
+ * "ghosts" that fade out, so the eye sees which curve moved, and a sentence
+ * under the legend says by how much at the end. A new change restarts the fade
+ * from the lines then on screen, so fast typing interrupts it rather than
+ * queueing animations. Under reduced motion the ghosts vanish at once (the
+ * global rule cuts the fade to nothing) and the sentence carries the change.
  *
  * This file is the chart's composition only. Its data lives in
  * `balanceData.ts`, its tables in `BalanceTables.tsx`, and the generic parts
@@ -66,6 +76,11 @@ const SCENARIO_STYLES = [
   { label: 'Scenario B: dashed', dash: SECONDARY_DASH },
 ];
 
+/** The fade's dash: shorter than scenario B's, and only ever on screen alone. */
+const GHOST_DASH = '2 4';
+/** How long typing must pause before the change is read out, so each keystroke is not. */
+const ANNOUNCE_CHANGE_AFTER_MS = 600;
+
 /** A milestone's number on its line, in a small disc that hides the dashes behind it. */
 function MarkerNumber({ x, y, value }: { x: number; y: number; value: number }) {
   return (
@@ -86,9 +101,35 @@ function MarkerNumber({ x, y, value }: { x: number; y: number; value: number }) 
 }
 
 export function BalanceChart({ result, cursorAgeInMonths, onHoverAge, compare }: BalanceChartProps) {
+  // The projection on screen before this one. Held in state, updated during
+  // render the way the page keeps its last result: React re-renders before
+  // painting, so the ghost and the new lines appear together. `generation`
+  // remounts the ghost lines, which restarts their fade.
+  const [history, setHistory] = useState({
+    current: result,
+    before: null as ProjectionResult | null,
+    generation: 0,
+  });
+  if (history.current !== result) {
+    setHistory({ current: result, before: history.current, generation: history.generation + 1 });
+  }
+  // Two scenarios already share the chart, B dashed: no ghost on top of that.
+  const before = compare ? null : history.before;
+  const change = before ? projectionChange(before, result) : null;
+
+  // Announced once typing settles, per change: the generation re-announces
+  // a change that happens to read the same as the one before.
+  const [announcement, setAnnouncement] = useState('');
+  const changeText = change?.text;
+  useEffect(() => {
+    if (!changeText) return;
+    const timer = setTimeout(() => setAnnouncement(changeText), ANNOUNCE_CHANGE_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [changeText, history.generation]);
+
   const rowsA = yearlyRows(compare ? compare.resultA : result);
-  const rowsB = compare ? yearlyRows(compare.resultB) : [];
-  const points = compare ? comparisonPoints(rowsA, rowsB) : chartPoints(rowsA);
+  const rowsB = compare ? yearlyRows(compare.resultB) : before ? yearlyRows(before) : [];
+  const points = compare || before ? comparisonPoints(rowsA, rowsB) : chartPoints(rowsA);
   const inputs = compare ? [compare.resultA.input, compare.resultB.input] : [result.input];
   const startAge = Math.min(...inputs.map((input) => input.startAge));
   const endAge = Math.max(...inputs.map((input) => input.endAge));
@@ -115,6 +156,12 @@ export function BalanceChart({ result, cursorAgeInMonths, onHoverAge, compare }:
         <div className="flex flex-col gap-1.5">
           <Legend items={LEGEND_ITEMS} />
           {compare ? <LineStyleKey label="Scenarios" items={SCENARIO_STYLES} /> : null}
+          {change ? (
+            <p className="text-[0.875rem] text-ink-muted" data-numeric>
+              {change.text}
+            </p>
+          ) : null}
+          <LiveRegion>{announcement}</LiveRegion>
         </div>
       }
       notes={
@@ -242,6 +289,20 @@ export function BalanceChart({ result, cursorAgeInMonths, onHoverAge, compare }:
             />
           ) : null}
           {/* Recharts reads <Line> as direct children, so the lines are mapped here rather than wrapped. */}
+          {/* The ghosts first, so the current lines draw over them. Kept out of the tooltip. */}
+          {before
+            ? BALANCE_SERIES.map((key) => (
+                <Line
+                  key={`ghost-${key}-${history.generation}`}
+                  dataKey={scenarioBKey(key)}
+                  name={`${SERIES[key].label}, before the last change`}
+                  {...seriesLineProps(SERIES[key].color, GHOST_DASH)}
+                  activeDot={false}
+                  tooltipType="none"
+                  className="balance-ghost"
+                />
+              ))
+            : null}
           {BALANCE_SERIES.map((key) => (
             <Line key={key} dataKey={key} name={SERIES[key].label} {...seriesLineProps(SERIES[key].color)} />
           ))}
