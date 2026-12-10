@@ -14,6 +14,7 @@ import { HeadlineRow } from './projection/HeadlineRow';
 import { InputPanel } from './projection/InputPanel';
 import { INPUTS_ID, JumpToInputs } from './projection/JumpToInputs';
 import { CpfLifeCard } from './projection/CpfLifeCard';
+import { ExportPanel } from './projection/ExportPanel';
 import { SaleSummary } from './projection/SaleSummary';
 import { Timeline } from './projection/Timeline';
 import { usePinWhenFits } from './projection/usePinWhenFits';
@@ -200,6 +201,7 @@ export function ProjectionPage({
         {shown ? (
           <ResultsRegion
             result={shown}
+            ruleSet={ruleSet}
             compare={compare}
             scenarioLabel={deferred.b ? `Scenario ${deferred.active.toUpperCase()}` : undefined}
           />
@@ -316,9 +318,11 @@ function InputsRegion({
 const ResultsRegion = memo(function ResultsRegion({
   result,
   scenarioLabel,
+  ruleSet,
   compare,
 }: {
   result: ProjectionResult;
+  ruleSet: RuleSet;
   scenarioLabel?: string | undefined;
   compare?: { resultA: ProjectionResult; resultB: ProjectionResult } | undefined;
 }) {
@@ -346,6 +350,7 @@ const ResultsRegion = memo(function ResultsRegion({
       <CpfLifeCard result={result} />
       <Timeline result={result} ageInMonths={ageInMonths} onAgeChange={setScrubbed} />
       <AssumptionsPanel result={result} />
+      <ExportPanel result={result} ruleSet={ruleSet} scenarioLabel={scenarioLabel} />
     </section>
   );
 });
