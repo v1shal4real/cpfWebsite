@@ -70,7 +70,7 @@ export interface TimelineReadout {
 }
 
 /** The words on the timeline for each event, or null for one it does not mark. */
-function markLabel(event: ProjectionEvent): string | null {
+export function markLabel(event: ProjectionEvent): string | null {
   switch (event.kind) {
     case 'property-purchased':
       return event.afterSale ? 'Next home bought' : 'Home bought';
