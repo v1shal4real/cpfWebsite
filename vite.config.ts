@@ -25,5 +25,16 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+    // NumberFlow registers its custom element only when `esm-env` says it is
+    // in a browser, and Vitest's `development` condition always says no. Use
+    // the runtime check instead, so jsdom tests get the real element and the
+    // Node render tests keep the server markup.
+    alias: [
+      {
+        find: /^esm-env\/browser$/,
+        replacement: fileURLToPath(new URL('./node_modules/esm-env/browser-fallback.js', import.meta.url)),
+      },
+    ],
+    server: { deps: { inline: ['number-flow', '@number-flow/react', 'esm-env'] } },
   },
 });

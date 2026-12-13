@@ -19,6 +19,7 @@
     "bench": "vitest bench --run"
   },
   "dependencies": {
+    "@number-flow/react": "^0.6.2",
     "framer-motion": "^12.23.12",
     "html-to-image": "^1.11.13",
     "react": "^19.1.1",

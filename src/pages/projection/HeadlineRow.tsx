@@ -35,7 +35,6 @@ export const HeadlineRow = memo(function HeadlineRow({ result }: { result: Proje
           size="lg"
           label={`Projected balances at ${figures.endAge}`}
           value={<Money value={figures.total} />}
-          animationKey={figures.total}
           context="All accounts, including the Retirement Account"
           className="sm:col-span-2"
         />
@@ -43,7 +42,6 @@ export const HeadlineRow = memo(function HeadlineRow({ result }: { result: Proje
           <StatTile
             label="Retirement Account at 55"
             value={<Money value={at55.retirementAccount} />}
-            animationKey={at55.retirementAccount}
             accent={SERIES.ra.color}
             className={figures.usedCpfForHousing ? undefined : 'sm:col-span-2'}
             context={
@@ -68,7 +66,6 @@ export const HeadlineRow = memo(function HeadlineRow({ result }: { result: Proje
           <StatTile
             label={`Accrued interest owed if sold at ${figures.endAge}`}
             value={<Money value={figures.accruedInterest} />}
-            animationKey={figures.accruedInterest}
             accent={SERIES.accrued.color}
             context={`Refundable to CPF on sale: ${formatMoney(figures.refundable)}, the CPF used for the property plus this interest.`}
             source={<SourceLink sourceId="housingAccruedInterest" variant="chip" />}

@@ -8,7 +8,10 @@ import { DEFAULT_FORM, toDraft } from './form';
 const outcome = projectDraft(toDraft(DEFAULT_FORM, '2026-10'));
 if (!outcome.ok) throw new Error('should project');
 const { result } = outcome;
+// Animated figures render a shadow-root template and a stylesheet beside
+// their plain text; drop both so this reads what the user sees.
 const text = renderToString(<CpfLifeCard result={result} />)
+  .replace(/<template[\s\S]*?<\/template\s*>|<style[\s\S]*?<\/style\s*>/g, ' ')
   .replace(/<[^>]+>/g, ' ')
   .replace(/&#x27;|&#39;/g, "'")
   .replace(/\s+/g, ' ');

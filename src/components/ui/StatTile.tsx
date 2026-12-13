@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/cn';
-import { transition } from '@/theme/motion';
 
 /**
  * A headline figure.
@@ -12,16 +10,16 @@ import { transition } from '@/theme/motion';
  * the label and its provenance underneath.
  *
  * Anatomy, top to bottom: label, value, context line, source. The value
- * re-settles with a short spring when its input changes, keyed on the value,
- * so the eye catches which tile moved when a scenario is edited.
+ * animates itself: pass a `Money`, `MoneyDelta` or `Percent`, whose digits
+ * roll to the new figure when a scenario is edited, so the eye catches which
+ * tile moved and in which direction. The tile must not remount the value, or
+ * the roll would restart from nothing.
  */
 
 export interface StatTileProps {
   /** Phrase the label as what the number answers: "Projected balance at 55". */
   label: ReactNode;
   value: ReactNode;
-  /** Used to key the settle animation. Pass the raw number the value renders. */
-  animationKey?: string | number;
   /** A comparison or qualifier: "$18,400 below the Full Retirement Sum". */
   context?: ReactNode;
   /** A `SourceLink` or a rules-as-at note. */
@@ -37,7 +35,6 @@ export interface StatTileProps {
 export function StatTile({
   label,
   value,
-  animationKey,
   context,
   source,
   info,
@@ -45,8 +42,6 @@ export function StatTile({
   size = 'md',
   className,
 }: StatTileProps) {
-  const reduceMotion = useReducedMotion();
-
   return (
     <div
       className={cn(
@@ -67,11 +62,7 @@ export function StatTile({
         {info}
       </div>
 
-      <motion.div
-        key={animationKey}
-        initial={reduceMotion || animationKey === undefined ? false : { opacity: 0.4, y: 3 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={transition.spring}
+      <div
         data-numeric
         className={cn(
           'font-semibold leading-none tracking-tight text-ink tabular-nums',
@@ -79,7 +70,7 @@ export function StatTile({
         )}
       >
         {value}
-      </motion.div>
+      </div>
 
       {context ? <div className="text-[0.875rem] leading-snug text-ink-muted">{context}</div> : null}
 

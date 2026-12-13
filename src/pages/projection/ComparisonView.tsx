@@ -85,15 +85,10 @@ function ScenarioColumn({
       </div>
       {at55 ? (
         <>
-          <StatTile
-            label="Combined balances at 55"
-            value={<Money value={at55.total} />}
-            animationKey={at55.total}
-          />
+          <StatTile label="Combined balances at 55" value={<Money value={at55.total} />} />
           <StatTile
             label="Retirement Account at 55"
             value={<Money value={at55.retirementAccount} />}
-            animationKey={at55.retirementAccount}
             accent={SERIES.ra.color}
             context={retirementSumContext(at55.retirementAccount, at55.fullRetirementSum, at55.year)}
           />
@@ -102,7 +97,6 @@ function ScenarioColumn({
       <StatTile
         label={`Accrued interest owed if sold at ${figures.endAge}`}
         value={<Money value={figures.accruedInterest} />}
-        animationKey={figures.accruedInterest}
         accent={SERIES.accrued.color}
         context={figures.usedCpfForHousing ? undefined : 'No CPF used for housing.'}
       />

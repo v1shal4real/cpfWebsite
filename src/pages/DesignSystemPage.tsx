@@ -164,7 +164,6 @@ export function DesignSystemPage() {
             size="lg"
             label="Projected balance at 55"
             value={<Money value={412_380} />}
-            animationKey={412_380}
             context="Across the Ordinary, Special and MediSave accounts"
             info={
               <InfoTip label="projected balance at 55">
@@ -178,7 +177,6 @@ export function DesignSystemPage() {
             size="lg"
             label="Against the Full Retirement Sum"
             value={<MoneyDelta value={-18_400} />}
-            animationKey={-18_400}
             context={
               <>
                 Full Retirement Sum of <Money value={CURRENT_RULE_SET.thresholds.fullRetirementSum} />
@@ -196,7 +194,6 @@ export function DesignSystemPage() {
             label="Accrued interest owed on sale"
             accent={SERIES.accrued.color}
             value={<Money value={96_210} />}
-            animationKey={96_210}
             context={
               <>
                 At <Percent value={CURRENT_RULE_SET.housing.accruedInterestRate} digits={1} /> a year,
