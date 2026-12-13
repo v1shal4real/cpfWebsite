@@ -6,6 +6,8 @@ import {
   CardHeader,
   DefinitionList,
   LiveRegion,
+  Money,
+  Percent,
   Slider,
   SourceLink,
 } from '@/components/ui';
@@ -167,10 +169,10 @@ function ReadoutPanel({ readout }: { readout: TimelineReadout }) {
           items={[
             ...balanceItems.map(({ key, value }) => ({
               term: SERIES[key].label,
-              value: formatMoney(value),
+              value: <Money value={value} />,
               swatch: SERIES[key].color,
             })),
-            { term: 'Total', value: formatMoney(readout.total) },
+            { term: 'Total', value: <Money value={readout.total} /> },
           ]}
         />
       </section>
@@ -182,14 +184,17 @@ function ReadoutPanel({ readout }: { readout: TimelineReadout }) {
         ) : (
           <DefinitionList
             items={[
-              { term: 'Contribution, of wage', value: formatPercent(readout.contributionRate, 1) },
-              { term: 'Employee', value: formatPercent(readout.employeeRate ?? 0, 1) },
-              { term: 'Employer', value: formatPercent(readout.employerRate ?? 0, 1) },
+              {
+                term: 'Contribution, of wage',
+                value: <Percent value={readout.contributionRate} digits={1} />,
+              },
+              { term: 'Employee', value: <Percent value={readout.employeeRate ?? 0} digits={1} /> },
+              { term: 'Employer', value: <Percent value={readout.employerRate ?? 0} digits={1} /> },
               ...balanceItems
                 .filter(({ key }) => allocationShares[ACCOUNT[key]] > 0)
                 .map(({ key }) => ({
                   term: `To ${SERIES[key].short}`,
-                  value: formatPercent(allocationShares[ACCOUNT[key]], 1),
+                  value: <Percent value={allocationShares[ACCOUNT[key]]} digits={1} />,
                   swatch: SERIES[key].color,
                 })),
             ]}
@@ -227,13 +232,13 @@ function ReadoutPanel({ readout }: { readout: TimelineReadout }) {
         {housing ? (
           <DefinitionList
             items={[
-              { term: 'CPF used for housing', value: formatMoney(housing.principalUsed) },
+              { term: 'CPF used for housing', value: <Money value={housing.principalUsed} /> },
               {
                 term: 'Accrued interest',
-                value: formatMoney(housing.accruedInterest),
+                value: <Money value={housing.accruedInterest} />,
                 swatch: SERIES.accrued.color,
               },
-              { term: 'Refundable on sale', value: formatMoney(housing.refundable) },
+              { term: 'Refundable on sale', value: <Money value={housing.refundable} /> },
             ]}
           />
         ) : (

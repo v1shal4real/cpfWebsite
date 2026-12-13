@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Callout, Card, CardBody, CardHeader, Disclosure, SourceLink } from '@/components/ui';
+import { Callout, Card, CardBody, CardHeader, Disclosure, Money, SourceLink } from '@/components/ui';
 import { escalatingPayoutAt } from '@/engine/cpfLife';
 import type { ProjectionResult } from '@/engine/types';
 import { formatMoney, formatPercent } from '@/lib/format';
@@ -22,12 +22,12 @@ export const CpfLifeCard = memo(function CpfLifeCard({ result }: { result: Proje
   const plans = [
     {
       name: 'Standard Plan',
-      payout: formatMoney(dollars(estimate.standardFrom65)),
+      payout: dollars(estimate.standardFrom65),
       detail: `Level for life. Started at 70 instead: about ${formatMoney(dollars(estimate.standardFrom70))} a month.`,
     },
     {
       name: 'Escalating Plan',
-      payout: formatMoney(dollars(estimate.escalatingFrom65)),
+      payout: dollars(estimate.escalatingFrom65),
       detail: `Starts lower and rises ${rise} a year: about ${formatMoney(dollars(escalatingPayoutAt(estimate, 75)))} at 75 and ${formatMoney(dollars(escalatingPayoutAt(estimate, 85)))} at 85.`,
     },
   ];
@@ -48,7 +48,7 @@ export const CpfLifeCard = memo(function CpfLifeCard({ result }: { result: Proje
             >
               <dt className="text-[0.875rem] font-medium text-ink">{plan.name}</dt>
               <dd className="text-right text-[0.9375rem] font-semibold text-ink tabular-nums" data-numeric>
-                about {plan.payout} a month
+                about <Money value={plan.payout} /> a month
               </dd>
               <dd className="col-span-2 text-[0.75rem] text-ink-muted">{plan.detail}</dd>
             </div>
