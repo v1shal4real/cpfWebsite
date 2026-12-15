@@ -185,6 +185,7 @@ export function DesignSystemPage() {
             source={
               <SourceLink
                 sourceId={sourceFor(CURRENT_RULE_SET.thresholds, 'fullRetirementSum')}
+                subject="the Full Retirement Sum"
                 variant="chip"
               />
             }
@@ -203,6 +204,7 @@ export function DesignSystemPage() {
             source={
               <SourceLink
                 sourceId={sourceFor(CURRENT_RULE_SET.housing, 'accruedInterestRate')}
+                subject="accrued interest owed on a sale"
                 variant="chip"
               />
             }
@@ -237,7 +239,7 @@ export function DesignSystemPage() {
           footer={
             <>
               <RulesStamp compact />
-              <SourceLink sourceId="allocationRates" />
+              <SourceLink sourceId="allocationRates" subject="the balance curves" />
             </>
           }
           renderTable={({ visible }) => (
@@ -416,7 +418,13 @@ export function DesignSystemPage() {
               label="Gross monthly salary"
               hint="Ordinary Wages only. Contributions stop at the Ordinary Wage ceiling."
               required
-              labelAside={<SourceLink sourceId="contributionRates" variant="chip" />}
+              labelAside={
+                <SourceLink
+                  sourceId="contributionRates"
+                  subject="CPF contributions on your salary"
+                  variant="chip"
+                />
+              }
             >
               <MoneyInput value={salary} onValueChange={setSalary} min={0} />
             </Field>
@@ -536,7 +544,13 @@ export function DesignSystemPage() {
             <CardHeader
               title="Wage ceilings"
               description={`Effective from ${CURRENT_RULE_SET.label}`}
-              actions={<SourceLink sourceId={sourceFor(CURRENT_RULE_SET.wageCeilings)} variant="chip" />}
+              actions={
+                <SourceLink
+                  sourceId={sourceFor(CURRENT_RULE_SET.wageCeilings)}
+                  subject="Wage ceilings"
+                  variant="chip"
+                />
+              }
             />
             <CardBody>
               <DefinitionList
@@ -558,7 +572,13 @@ export function DesignSystemPage() {
             <CardHeader
               title="Interest"
               description="Floors, and the extra-interest tier"
-              actions={<SourceLink sourceId={sourceFor(CURRENT_RULE_SET.interest)} variant="chip" />}
+              actions={
+                <SourceLink
+                  sourceId={sourceFor(CURRENT_RULE_SET.interest)}
+                  subject="Interest"
+                  variant="chip"
+                />
+              }
             />
             <CardBody>
               <Disclosure title="Base rates" summary="2.5% – 4%" defaultOpen>
@@ -612,7 +632,7 @@ export function DesignSystemPage() {
                 >
                   <p>{assumption.basis}</p>
                   <p className="mt-2">
-                    <SourceLink sourceId={assumption.sourceId} variant="chip" />
+                    <SourceLink sourceId={assumption.sourceId} subject={assumption.label} variant="chip" />
                   </p>
                 </Disclosure>
               ))}

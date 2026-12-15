@@ -75,7 +75,7 @@ export const SaleSummary = memo(function SaleSummary({ result }: { result: Proje
           </p>
         ) : null}
         <p className="flex flex-wrap gap-2">
-          <SourceLink sourceId="housingRefund" variant="chip" />
+          <SourceLink sourceId="housingRefund" subject="the CPF refund in this sale" variant="chip" />
         </p>
       </CardBody>
     </Card>

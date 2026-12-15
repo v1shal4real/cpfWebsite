@@ -193,7 +193,7 @@ export content there, not in an exporter.
 | `Table`, `THead`, `TBody`, `TFoot`, `Tr`, `Th`, `Td`                 | `ui/Table.tsx`            |                                              |
 | `Money`, `MoneyDelta`, `Percent`                                     | `ui/Value.tsx`            | All figures render through these             |
 | `StatTile`                                                           | `ui/StatTile.tsx`         | Headline numbers                             |
-| `SourceLink`                                                         | `ui/SourceLink.tsx`       | Per-figure attribution                       |
+| `SourceLink`                                                         | `ui/SourceLink.tsx`       | Per-figure attribution; `subject` names it   |
 | `VisuallyHidden`, `LiveRegion`, `Skeleton`, `DefinitionList`, `Kbd`  | `ui/Misc.tsx`             |                                              |
 | `ChartFrame`                                                         | `chart/ChartFrame.tsx`    | Title, summary, legend, chart/table views    |
 | `Legend`, `ChartTooltip`, `ChartTextures`, chart theme               | `chart/`                  |                                              |

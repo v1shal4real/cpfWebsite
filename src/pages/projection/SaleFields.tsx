@@ -71,7 +71,10 @@ export function SaleFields({ values, onChange, rules, mark, errorFor, markTouche
             label="Expected sale price"
             hint="Your own figure; the projection makes no forecast of property prices."
             required
-            labelAside={mark('salePrice', <SourceLink sourceId="housingRefund" variant="chip" />)}
+            labelAside={mark(
+              'salePrice',
+              <SourceLink sourceId="housingRefund" subject="how a sale refunds CPF" variant="chip" />,
+            )}
             error={errorFor('salePrice')}
           >
             <MoneyInput

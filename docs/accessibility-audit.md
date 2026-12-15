@@ -63,11 +63,14 @@ polite live region ("Age 65y. Total balances $1,428,882. Contribution rate 25%."
 
 1. **Screen reader pass with NVDA and VoiceOver** (KAN-74). Not run: it needs a person
    using the real software. Checklist below.
-2. **Repeated link text.** About 30 source links read "CPF Board, opens in a
-   new tab". Their purpose is clear from the row beside each, which meets
-   2.4.4 (AA). Naming the figure in each link, such as "Source for the Annual
-   Limit: CPF Board", would help screen reader users who list links out of
-   context. Ticketed as KAN-75.
+
+## Closed since the audit
+
+1. **Repeated link text** (KAN-75, December 2026). About 30 source links all read
+   "CPF Board (opens in a new tab)". Each now names its figure to screen
+   readers, such as "Source for CPF Annual Limit, rules as at 1 January 2026:
+   CPF Board (opens in a new tab)". The visible chip is unchanged.
+   `src/accessibility.test.tsx` fails if two links share a name.
 
 ## Screen reader checklist
 
@@ -87,4 +90,4 @@ macOS and iOS. Record pass/fail per row.
 | 9   | Add scenario B, change the salary            | "1 field differs from scenario A"; the changed field's "Changed from A" mark                               |
 | 10  | Read the comparison                          | The single difference sentence first, then Scenario A and B columns; the rules-as-at date is in the header |
 | 11  | Press "Copy link to this projection"         | "Link copied to clipboard."                                                                                |
-| 12  | List links (NVDA Insert+F7, VoiceOver rotor) | Each source link says it opens in a new tab                                                                |
+| 12  | List links (NVDA Insert+F7, VoiceOver rotor) | Each source link names its own figure, then the publisher, and says it opens in a new tab                  |

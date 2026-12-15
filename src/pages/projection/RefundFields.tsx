@@ -25,7 +25,7 @@ export function RefundFields({ values, onChange, mark, errorFor, markTouched }: 
         hint="Optional. Cash paid back into CPF. It reduces the CPF used first, then the accrued interest, so less accrues from then on. It is credited to the Ordinary Account, or from 55 to the Retirement Account up to the Full Retirement Sum first."
         labelAside={mark(
           'voluntaryRefundAmount',
-          <SourceLink sourceId="voluntaryHousingRefund" variant="chip" />,
+          <SourceLink sourceId="voluntaryHousingRefund" subject="voluntary housing refunds" variant="chip" />,
         )}
         error={errorFor('voluntaryRefundAmount')}
       >

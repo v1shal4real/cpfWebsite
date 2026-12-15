@@ -143,7 +143,13 @@ function ExplainerPanel({ explainer, onClose }: { explainer: Explainer; onClose:
       <h4 className="font-semibold">{title}</h4>
       <p>{explainer.text}</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        {explainer.sourceId ? <SourceLink sourceId={explainer.sourceId} variant="chip" /> : null}
+        {explainer.sourceId ? (
+          <SourceLink
+            sourceId={explainer.sourceId}
+            subject={`the change at ${formatAgeMonths(explainer.ageInMonths)}, ${explainer.title}`}
+            variant="chip"
+          />
+        ) : null}
         <Button variant="link" size="sm" onClick={onClose}>
           Close
         </Button>

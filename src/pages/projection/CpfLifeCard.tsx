@@ -73,9 +73,17 @@ export const CpfLifeCard = memo(function CpfLifeCard({ result }: { result: Proje
             gives a member&apos;s own figures.
           </Disclosure>
           <p className="flex flex-wrap gap-2 pt-1">
-            <SourceLink sourceId="cpfLifePayouts" variant="chip" />
-            <SourceLink sourceId="cpfLifeEscalatingPlan" variant="chip" />
-            <SourceLink sourceId="cpfLifePlansComparison" variant="chip" />
+            <SourceLink sourceId="cpfLifePayouts" subject="Standard Plan payouts" variant="chip" />
+            <SourceLink
+              sourceId="cpfLifeEscalatingPlan"
+              subject="the Escalating Plan's yearly rise"
+              variant="chip"
+            />
+            <SourceLink
+              sourceId="cpfLifePlansComparison"
+              subject="how the CPF LIFE plans compare"
+              variant="chip"
+            />
           </p>
         </Callout>
       </CardBody>

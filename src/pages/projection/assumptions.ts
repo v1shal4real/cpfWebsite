@@ -41,7 +41,12 @@ export interface LaidOutRow extends AssumptionRow {
   /** The value is too long to sit beside its label. */
   stacked: boolean;
   /** The source link to draw at this row, covering it and the `covers - 1` rows above. */
-  link?: { sourceId: SourceId; covers: number };
+  link?: {
+    sourceId: SourceId;
+    covers: number;
+    /** The rows it covers, by label, for the link's accessible name. */
+    subject: string;
+  };
 }
 
 /**
@@ -55,10 +60,11 @@ export function layOutRows(rows: readonly AssumptionRow[]): LaidOutRow[] {
   return rows.map((row, index) => {
     run = row.sourceId && rows[index - 1]?.sourceId === row.sourceId ? run + 1 : 1;
     const endsRun = row.sourceId && rows[index + 1]?.sourceId !== row.sourceId;
+    const subject = run > 1 ? `${rows[index - run + 1]!.label} through ${row.label}` : row.label;
     return {
       ...row,
       stacked: row.value.length > PROSE_LENGTH,
-      ...(endsRun ? { link: { sourceId: row.sourceId!, covers: run } } : {}),
+      ...(endsRun ? { link: { sourceId: row.sourceId!, covers: run, subject } } : {}),
     };
   });
 }
