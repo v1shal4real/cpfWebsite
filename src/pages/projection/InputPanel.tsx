@@ -109,7 +109,11 @@ export function InputPanel({ values, onChange, errors, rules, changed }: InputPa
           required
           labelAside={mark(
             'monthlySalary',
-            <SourceLink sourceId={sourceFor(contributionRates)} variant="chip" />,
+            <SourceLink
+              sourceId={sourceFor(contributionRates)}
+              subject="CPF contributions on your salary"
+              variant="chip"
+            />,
           )}
           error={errorFor('monthlySalary')}
         >
@@ -148,7 +152,11 @@ export function InputPanel({ values, onChange, errors, rules, changed }: InputPa
             hint={`Optional. In months of salary, e.g. 1 for a 13th-month payment. CPF applies to bonuses up to the Additional Wage ceiling: ${formatMoney(wageCeilings.annualSalaryCeiling)} a year, less the Ordinary Wages that attract CPF that year.`}
             labelAside={mark(
               'bonusMonths',
-              <SourceLink sourceId="additionalWageCeilingExamples" variant="chip" />,
+              <SourceLink
+                sourceId="additionalWageCeilingExamples"
+                subject="CPF contributions on a bonus"
+                variant="chip"
+              />,
             )}
             error={errorFor('bonusMonths')}
           >
@@ -297,7 +305,14 @@ export function InputPanel({ values, onChange, errors, rules, changed }: InputPa
             <Field
               label="Housing grant"
               hint="Optional. Any grant you receive, as part of the downpayment. It is paid through your CPF, so it is refunded with accrued interest if you sell. The tool does not check eligibility."
-              labelAside={mark('housingGrant', <SourceLink sourceId="housingGrantRefund" variant="chip" />)}
+              labelAside={mark(
+                'housingGrant',
+                <SourceLink
+                  sourceId="housingGrantRefund"
+                  subject="refunding a housing grant"
+                  variant="chip"
+                />,
+              )}
               error={errorFor('housingGrant')}
             >
               <MoneyInput
@@ -492,8 +507,16 @@ function RetentionNoteCallout({ rules, plan }: { rules: RuleSet; plan: FormValue
         <p key={paragraph}>{paragraph}</p>
       ))}
       <p className="flex flex-wrap gap-2 pt-1">
-        <SourceLink sourceId={sourceFor(rules.housing, 'hdbLoanRetentionCap')} variant="chip" />
-        <SourceLink sourceId={sourceFor(rules.interest, 'extraInterestCountingOrder')} variant="chip" />
+        <SourceLink
+          sourceId={sourceFor(rules.housing, 'hdbLoanRetentionCap')}
+          subject="keeping savings in the Ordinary Account when taking a housing loan"
+          variant="chip"
+        />
+        <SourceLink
+          sourceId={sourceFor(rules.interest, 'extraInterestCountingOrder')}
+          subject="extra interest on the Ordinary Account"
+          variant="chip"
+        />
       </p>
     </Callout>
   );

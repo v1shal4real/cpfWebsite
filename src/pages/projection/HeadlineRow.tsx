@@ -59,7 +59,13 @@ export const HeadlineRow = memo(function HeadlineRow({ result }: { result: Proje
                 ) : null}
               </>
             }
-            source={<SourceLink sourceId="fullRetirementSum" variant="chip" />}
+            source={
+              <SourceLink
+                sourceId="fullRetirementSum"
+                subject="the Full Retirement Sum at 55"
+                variant="chip"
+              />
+            }
           />
         ) : null}
         {figures.usedCpfForHousing ? (
@@ -68,7 +74,13 @@ export const HeadlineRow = memo(function HeadlineRow({ result }: { result: Proje
             value={<Money value={figures.accruedInterest} />}
             accent={SERIES.accrued.color}
             context={`Refundable to CPF on sale: ${formatMoney(figures.refundable)}, the CPF used for the property plus this interest.`}
-            source={<SourceLink sourceId="housingAccruedInterest" variant="chip" />}
+            source={
+              <SourceLink
+                sourceId="housingAccruedInterest"
+                subject="accrued interest owed on a sale"
+                variant="chip"
+              />
+            }
           />
         ) : null}
       </div>

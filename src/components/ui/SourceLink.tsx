@@ -12,10 +12,16 @@ import { source as getSource, type SourceId } from '@/rules';
  *
  * Opens in a new tab, which is announced — the user is mid-projection and
  * should not lose their place.
+ *
+ * Each link also names the figure it vouches for, to assistive tech only:
+ * sighted users see the figure beside the chip, but a screen reader's list of
+ * links has no such context and would otherwise repeat "CPF Board" 30 times.
  */
 
 export interface SourceLinkProps {
   sourceId: SourceId;
+  /** The figure or group this vouches for, e.g. "the Annual Limit". Unique on the page. */
+  subject: string;
   /** `inline` reads as a sentence fragment; `chip` is the compact tag form. */
   variant?: 'inline' | 'chip';
   /** Also show the date the figure was last read off the page. */
@@ -25,6 +31,7 @@ export interface SourceLinkProps {
 
 export function SourceLink({
   sourceId,
+  subject,
   variant = 'inline',
   showRetrieved = false,
   className,
@@ -45,6 +52,7 @@ export function SourceLink({
       )}
     >
       <span>
+        <span className="sr-only-abs">{`Source for ${subject}: `}</span>
         {variant === 'chip' ? src.publisher : `Source: ${src.publisher}, ${src.title}`}
         {showRetrieved ? (
           <span className="text-ink-subtle"> · checked {formatEffectiveDate(src.retrievedOn)}</span>

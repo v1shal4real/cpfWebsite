@@ -91,7 +91,7 @@ export function AssumptionsPanel({
                 ) : null}
                 <div className="grid grid-cols-1 gap-x-8 gap-y-5 xl:grid-cols-2">
                   {groups.map((group) => (
-                    <Group key={group.id} group={group} />
+                    <Group key={group.id} group={group} rulesLabel={rules.label} />
                   ))}
                 </div>
               </section>
@@ -103,7 +103,17 @@ export function AssumptionsPanel({
   );
 }
 
-function Group({ group, headingLevel = 5 }: { group: AssumptionGroup; headingLevel?: 4 | 5 }) {
+function Group({
+  group,
+  headingLevel = 5,
+  rulesLabel,
+}: {
+  group: AssumptionGroup;
+  headingLevel?: 4 | 5;
+  /** The rule set the group belongs to. Groups repeat across rule sets, so its source links say which. */
+  rulesLabel?: string;
+}) {
+  const subject = (name: string) => (rulesLabel ? `${name}, rules as at ${rulesLabel}` : name);
   // The assumptions group sits straight under the card's h3; rule-set groups
   // sit under each rule set's h4. Headings must not skip a level.
   const Heading = headingLevel === 4 ? 'h4' : 'h5';
@@ -114,7 +124,9 @@ function Group({ group, headingLevel = 5 }: { group: AssumptionGroup; headingLev
     <div className="flex min-w-0 flex-col gap-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Heading className="text-[0.875rem] font-semibold text-ink">{group.title}</Heading>
-        {group.sourceId ? <SourceLink sourceId={group.sourceId} variant="chip" /> : null}
+        {group.sourceId ? (
+          <SourceLink sourceId={group.sourceId} subject={subject(group.title)} variant="chip" />
+        ) : null}
       </div>
       <dl className="flex flex-col">
         {layOutRows(group.rows).map((row) => (
@@ -145,7 +157,11 @@ function Group({ group, headingLevel = 5 }: { group: AssumptionGroup; headingLev
                       Source for the last {row.link.covers} rows
                     </span>
                   ) : null}
-                  <SourceLink sourceId={row.link.sourceId} variant="chip" />
+                  <SourceLink
+                    sourceId={row.link.sourceId}
+                    subject={subject(row.link.subject)}
+                    variant="chip"
+                  />
                 </span>
               ) : null}
             </dd>

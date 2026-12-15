@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render } from '@/test/dom';
+import { render, screen, userEvent } from '@/test/dom';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import { AppShell } from '@/components/layout/AppShell';
@@ -65,21 +65,53 @@ async function violations(container: Element) {
   return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
 }
 
+function renderPage(state: (typeof STATES)[string]) {
+  return render(
+    <ThemeProvider>
+      <AppShell ruleSet={CURRENT_RULE_SET}>
+        <ProjectionPage
+          startMonth="2026-10"
+          initialForm={state.form}
+          initialScenarios={state.b ? { a: state.form, b: state.b, active: 'b' } : undefined}
+          linkNotices={state.notices}
+        />
+      </AppShell>
+    </ThemeProvider>,
+  );
+}
+
 describe.each(Object.entries(STATES))('%s', (_, state) => {
   it('has no axe violations', async () => {
-    const { baseElement } = render(
-      <ThemeProvider>
-        <AppShell ruleSet={CURRENT_RULE_SET}>
-          <ProjectionPage
-            startMonth="2026-10"
-            initialForm={state.form}
-            initialScenarios={state.b ? { a: state.form, b: state.b, active: 'b' } : undefined}
-            linkNotices={state.notices}
-          />
-        </AppShell>
-      </ThemeProvider>,
-    );
+    const { baseElement } = renderPage(state);
     expect(await violations(baseElement)).toEqual([]);
+  });
+
+  // A screen reader can list links away from the figures beside them, so each
+  // name must say which figure it is for (KAN-75).
+  it('names the figure in every source link, each name once', async () => {
+    const user = userEvent.setup();
+    const { container } = renderPage(state);
+    // Open everything that hides source links: every disclosure, rule tables
+    // included, and the timeline's explainer, when there is a projection.
+    for (const trigger of container.querySelectorAll<HTMLElement>('button[aria-expanded="false"]')) {
+      await user.click(trigger);
+    }
+    const slider = screen.queryByRole('slider', { name: 'Age on the timeline' });
+    if (slider) {
+      slider.focus();
+      await user.keyboard('{Home}{End}');
+      expect(screen.getByRole('region', { name: /What changed at/ })).toBeInTheDocument();
+      expect(screen.getByRole('region', { name: /^CPF rules as at 1 January 2027/ })).toBeInTheDocument();
+    }
+
+    const links = [...container.querySelectorAll<HTMLElement>('a[target="_blank"]')];
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      // `\s*`: without the stylesheet, jsdom drops the spaces a browser keeps.
+      expect(link).toHaveAccessibleName(/^Source for \S.*:\s*\S.*\(opens in a new tab\)$/);
+    }
+    const names = links.map((link) => link.textContent);
+    expect(names.filter((name, index) => names.indexOf(name) !== index)).toEqual([]);
   });
 });
 
