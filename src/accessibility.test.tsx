@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 import { render, screen, userEvent } from '@/test/dom';
 import axe from 'axe-core';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { App } from '@/App';
 import { AppShell } from '@/components/layout/AppShell';
 import { ProjectionPage } from '@/pages/ProjectionPage';
 import { DEFAULT_FORM, type FormValues } from '@/pages/projection/form';
 import { CURRENT_RULE_SET } from '@/rules';
+import { ADVICE } from '@/test/framingRules';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 
 /*
@@ -104,14 +106,42 @@ describe.each(Object.entries(STATES))('%s', (_, state) => {
       expect(screen.getByRole('region', { name: /^CPF rules as at 1 January 2027/ })).toBeInTheDocument();
     }
 
-    const links = [...container.querySelectorAll<HTMLElement>('a[target="_blank"]')];
-    expect(links.length).toBeGreaterThan(0);
-    for (const link of links) {
-      // `\s*`: without the stylesheet, jsdom drops the spaces a browser keeps.
-      expect(link).toHaveAccessibleName(/^Source for \S.*:\s*\S.*\(opens in a new tab\)$/);
-    }
-    const names = links.map((link) => link.textContent);
-    expect(names.filter((name, index) => names.indexOf(name) !== index)).toEqual([]);
+    expectNamedSourceLinks(container);
+  });
+});
+
+function expectNamedSourceLinks(container: Element) {
+  const links = [...container.querySelectorAll<HTMLElement>('a[target="_blank"][href^="https:"]')];
+  expect(links.length).toBeGreaterThan(0);
+  for (const link of links) {
+    // `\s*`: without the stylesheet, jsdom drops the spaces a browser keeps.
+    expect(link).toHaveAccessibleName(/^Source for \S.*:\s*\S.*\(opens in a new tab\)$/);
+  }
+  const names = links.map((link) => link.textContent);
+  expect(names.filter((name, index) => names.indexOf(name) !== index)).toEqual([]);
+}
+
+describe('rules changelog', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  it('is linked from the assumptions panel, and opens with no violations', async () => {
+    const projection = renderPage(STATES['default projection']!);
+    const link = screen.getByRole('link', { name: /^Rules changelog/ });
+    const path = link.getAttribute('href')!;
+    projection.unmount();
+
+    window.history.replaceState(null, '', path);
+    const { baseElement, container } = render(
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>,
+    );
+    expect(await screen.findByRole('heading', { level: 1, name: 'CPF rules changelog' })).toBeInTheDocument();
+    expect(document.title).toBe('CPF rules changelog');
+    expect(await violations(baseElement)).toEqual([]);
+    expectNamedSourceLinks(container);
+    // The main content only: the footer's disclaimer uses these words by design.
+    expect(screen.getByRole('main').textContent).not.toMatch(ADVICE);
   });
 });
 

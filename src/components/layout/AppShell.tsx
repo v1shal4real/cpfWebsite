@@ -51,7 +51,7 @@ export function AppShell({
           'focus:text-sm focus:font-medium focus:text-ink-inverse focus:[clip-path:none]',
         )}
       >
-        Skip to projection
+        Skip to main content
       </a>
 
       <Header ruleSet={ruleSet} startMonth={startMonth} />

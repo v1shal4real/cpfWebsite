@@ -15,7 +15,11 @@ const DesignSystemPage = import.meta.env.DEV
   ? lazy(() => import('@/pages/DesignSystemPage').then((module) => ({ default: module.DesignSystemPage })))
   : null;
 
-export function App() {
+const ChangelogPage = lazy(() =>
+  import('@/pages/ChangelogPage').then((module) => ({ default: module.ChangelogPage })),
+);
+
+function ProjectionApp() {
   const route = routeFor(window.location.pathname, import.meta.env.DEV);
   // A shared link carries its own state, start month and rule set; a bare URL
   // starts this month on the defaults. Read once, here: the clock is never
@@ -39,6 +43,17 @@ export function App() {
           linkNotices={link.notices}
         />
       )}
+    </AppShell>
+  );
+}
+
+export function App() {
+  if (routeFor(window.location.pathname, import.meta.env.DEV) !== 'changelog') return <ProjectionApp />;
+  return (
+    <AppShell startMonth={currentMonth()}>
+      <Suspense fallback={null}>
+        <ChangelogPage />
+      </Suspense>
     </AppShell>
   );
 }

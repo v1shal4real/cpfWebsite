@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { DESIGN_SYSTEM_PATH, routeFor } from './routes';
+import { CHANGELOG_PATH, DESIGN_SYSTEM_PATH, routeFor } from './routes';
 
 describe('routes', () => {
-  it('lands on the projection, whatever the path', () => {
+  it('serves the rules changelog in every build', () => {
+    expect(routeFor(CHANGELOG_PATH, false)).toBe('changelog');
+    expect(routeFor(`${CHANGELOG_PATH}/`, true)).toBe('changelog');
+  });
+
+  it('lands on the projection for any other path', () => {
     for (const path of ['/', '', '/anything', '/?age=30', '/design', '/design-system/extra']) {
       expect(routeFor(path, false), path).toBe('projection');
       expect(routeFor(path, true), path).toBe('projection');

@@ -3,6 +3,7 @@ import { Callout, Card, CardBody, CardHeader, Disclosure, SourceLink } from '@/c
 import type { ProjectionResult } from '@/engine/types';
 import { CURRENT_RULE_SET, ruleSetById, type RuleSet } from '@/rules';
 import { cn } from '@/lib/cn';
+import { CHANGELOG_PATH } from '@/routes';
 import {
   assumptionGroup,
   effectiveRange,
@@ -98,25 +99,39 @@ export function AssumptionsPanel({
             );
           })}
         </Disclosure>
+        {/* A new tab, like the source links: the visitor is mid-projection. */}
+        <p className="text-[0.875rem]">
+          <a
+            href={CHANGELOG_PATH}
+            target="_blank"
+            rel="noopener"
+            className="text-accent underline underline-offset-2"
+          >
+            Rules changelog: every rule change, with its date and source
+            <span className="sr-only-abs"> (opens in a new tab)</span>
+          </a>
+        </p>
       </CardBody>
     </Card>
   );
 }
 
-function Group({
+/** One group of figures with their sources. Also used by the rules changelog. */
+export function Group({
   group,
   headingLevel = 5,
   rulesLabel,
 }: {
   group: AssumptionGroup;
-  headingLevel?: 4 | 5;
+  headingLevel?: 3 | 4 | 5;
   /** The rule set the group belongs to. Groups repeat across rule sets, so its source links say which. */
   rulesLabel?: string;
 }) {
   const subject = (name: string) => (rulesLabel ? `${name}, rules as at ${rulesLabel}` : name);
   // The assumptions group sits straight under the card's h3; rule-set groups
-  // sit under each rule set's h4. Headings must not skip a level.
-  const Heading = headingLevel === 4 ? 'h4' : 'h5';
+  // sit under each rule set's h4, or its h2 in the changelog. Headings must
+  // not skip a level.
+  const Heading = `h${headingLevel}` as const;
   // A plain container, not a named region: with more than one rule set the
   // same group titles repeat, and repeated region names make the landmark
   // list ambiguous. The heading gives the structure.
