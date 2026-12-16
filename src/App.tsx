@@ -1,10 +1,11 @@
-import { Suspense, lazy, useMemo } from 'react';
+import { Suspense, lazy, useEffect, useMemo } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
 import { currentMonth } from '@/lib/clock';
 import { ProjectionPage } from '@/pages/ProjectionPage';
 import { decodeScenariosUrl } from '@/pages/projection/urlState';
 import { ruleSetById } from '@/rules';
 import { routeFor } from '@/routes';
+import { pageTitle } from '@/shareMetadata';
 
 /**
  * The design system preview, in development builds only. `import.meta.env.DEV`
@@ -21,10 +22,17 @@ export function App() {
   // starts this month on the defaults. Read once, here: the clock is never
   // read in the engine.
   const link = useMemo(() => decodeScenariosUrl(window.location.search, { startMonth: currentMonth() }), []);
+  const ruleSet = ruleSetById(link.state.rulesAsAt);
+
+  // The served title carries the date as of the last build. A link has its
+  // own start month and pinned rules, so match the stamp in the header.
+  useEffect(() => {
+    document.title = pageTitle(ruleSet, link.state.startMonth);
+  }, [ruleSet, link.state.startMonth]);
 
   return (
     <AppShell
-      ruleSet={route === 'projection' ? ruleSetById(link.state.rulesAsAt) : undefined}
+      ruleSet={route === 'projection' ? ruleSet : undefined}
       startMonth={route === 'projection' ? link.state.startMonth : undefined}
     >
       {route === 'design-system' && DesignSystemPage ? (

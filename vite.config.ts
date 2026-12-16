@@ -2,9 +2,16 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath, URL } from 'node:url';
+import { currentMonth } from './src/lib/clock';
+import { fillRulesDate } from './src/shareMetadata';
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    // Link previews run no script, so the rules date goes into the HTML here.
+    { name: 'rules-date', transformIndexHtml: (html) => fillRulesDate(html, currentMonth()) },
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
