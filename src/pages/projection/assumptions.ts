@@ -4,6 +4,7 @@ import {
   escalationAssumptions,
   lastPublishedYear,
   sourceFor,
+  type ExtraInterestAccount,
   type LoanLimits,
   type RuleSet,
   type SourceId,
@@ -77,6 +78,13 @@ const ageBand = (from: number | null, through: number | null) =>
 function bandLabels<T extends { throughAge: number | null }>(bands: readonly T[]): [string, T][] {
   return bands.map((band, i) => [ageBand(i === 0 ? null : bands[i - 1]!.throughAge, band.throughAge), band]);
 }
+
+const ACCOUNT_NAMES: Record<ExtraInterestAccount, string> = {
+  retirement: 'Retirement',
+  ordinary: 'Ordinary',
+  special: 'Special',
+  medisave: 'MediSave',
+};
 
 /** Row source: only set when the field's page differs from the group's. */
 function own<G extends { sourceId: SourceId; fieldSources?: object }>(
@@ -190,6 +198,11 @@ export function ruleSetGroups(rules: RuleSet): AssumptionGroup[] {
           sourceId: own(i, 'extraInterestCountingOrder'),
         },
         {
+          label: 'Accounts counted for extra interest, in order',
+          value: i.extraInterestCountingOrder.map((account) => ACCOUNT_NAMES[account]).join(', '),
+          sourceId: own(i, 'extraInterestCountingOrder'),
+        },
+        {
           label: 'Ordinary Account counted for extra interest',
           value: `Up to ${formatMoney(i.ordinaryAccountExtraInterestCap)}; extra interest on it goes to the SA or RA`,
           sourceId: own(i, 'extraInterestCountingOrder'),
@@ -231,7 +244,7 @@ export function ruleSetGroups(rules: RuleSet): AssumptionGroup[] {
       rows: [
         {
           label: 'Retirement Account formed from',
-          value: 'Special Account first, then Ordinary Account, up to the FRS',
+          value: `${ra.fundedFrom.map((account) => `${ACCOUNT_NAMES[account]} Account`).join(' first, then ')}, up to the FRS`,
         },
         {
           label: 'Special Account savings above the FRS',
