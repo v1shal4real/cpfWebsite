@@ -30,11 +30,31 @@ export function rulesChangelog(sets: readonly RuleSet[] = RULE_SETS): ChangelogE
     .map((rules, index): ChangelogEntry => {
       const previous = sets[index - 1];
       if (!previous) return { rules, groups: [], reconfirmed: [] };
-      const groups = [...ruleSetChanges(previous, rules), ...yearlyFigureChanges(previous, rules)];
-      return { rules, previous, groups, reconfirmed: reconfirmedGroups(previous, rules, groups) };
+      return { rules, previous, ...ruleSetDiff(previous, rules) };
     })
     .reverse();
 }
+
+export interface RuleSetDiff {
+  /** Only the figures that differ, each with its value under `from` as `previous`. */
+  groups: AssumptionGroup[];
+  /** Groups with no changed figure that cite a newer page. */
+  reconfirmed: { title: string; sourceId: SourceId }[];
+}
+
+/**
+ * Every parameter that differs between two rule sets, in the assumptions
+ * panel's groups, with sources. Not only adjacent sets: a projection pinned
+ * to an older set is compared straight with the latest.
+ */
+export function ruleSetDiff(from: RuleSet, to: RuleSet): RuleSetDiff {
+  const groups = [...ruleSetChanges(from, to), ...yearlyFigureChanges(from, to)];
+  return { groups, reconfirmed: reconfirmedGroups(from, to, groups) };
+}
+
+/** How many figures a diff lists. */
+export const changedFigureCount = ({ groups }: RuleSetDiff) =>
+  groups.reduce((total, group) => total + group.rows.length, 0);
 
 function reconfirmedGroups(previous: RuleSet, next: RuleSet, changed: readonly AssumptionGroup[]) {
   const changedIds = new Set(changed.map((group) => group.id));

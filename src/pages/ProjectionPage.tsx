@@ -1,4 +1,4 @@
-import { memo, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Button, Callout, Card, CardBody, CardHeader, CopyLinkButton } from '@/components/ui';
 import { Container } from '@/components/layout/AppShell';
 import { projectDraft } from '@/engine/project';
@@ -15,6 +15,7 @@ import { InputPanel } from './projection/InputPanel';
 import { INPUTS_ID, JumpToInputs } from './projection/JumpToInputs';
 import { CpfLifeCard } from './projection/CpfLifeCard';
 import { ExportPanel } from './projection/ExportPanel';
+import { RULES_VERSION_ID, RulesVersionCard } from './projection/RulesVersionCard';
 import { SaleSummary } from './projection/SaleSummary';
 import { Timeline } from './projection/Timeline';
 import { usePinWhenFits } from './projection/usePinWhenFits';
@@ -68,8 +69,10 @@ export interface ProjectionPageProps {
   initialForm?: FormValues;
   /** Both scenarios, when a shared link carries a B. Takes precedence over `initialForm`. */
   initialScenarios?: Scenarios;
-  /** The rule set id the projection is pinned to; a shared link carries its own. */
+  /** The rule set id the projection opens pinned to; a shared link carries its own. */
   rulesAsAt?: string;
+  /** Called when the visitor pins another rule set, so the header stamp can follow. */
+  onRulesAsAtChange?: (id: string) => void;
   /** What a shared link carried that could not be used, one sentence each. */
   linkNotices?: readonly string[];
 }
@@ -78,9 +81,21 @@ export function ProjectionPage({
   startMonth,
   initialForm = DEFAULT_FORM,
   initialScenarios,
-  rulesAsAt = CURRENT_RULE_SET.id,
+  rulesAsAt: initialRulesAsAt = CURRENT_RULE_SET.id,
+  onRulesAsAtChange,
   linkNotices = [],
 }: ProjectionPageProps) {
+  // The pin is the page's, like the inputs: written to the URL with them, so
+  // a copied link keeps it.
+  const [rulesAsAt, setRulesAsAt] = useState(initialRulesAsAt);
+  const pin = useCallback(
+    (id: string) => {
+      if (!ruleSetById(id)) return;
+      setRulesAsAt(id);
+      onRulesAsAtChange?.(id);
+    },
+    [onRulesAsAtChange],
+  );
   const [scenarios, setScenarios] = useState<Scenarios>(initialScenarios ?? singleScenario(initialForm));
   // The inputs render from `scenarios`, at full priority, so a keystroke shows
   // at once. The projection and every result render from `deferred`, which
@@ -181,6 +196,7 @@ export function ProjectionPage({
       >
         <div className="flex min-w-0 flex-col gap-4 lg:[grid-area:headline]">
           <LinkNotice notices={linkNotices} />
+          {ruleSet === CURRENT_RULE_SET ? null : <PinnedRulesNotice pinned={ruleSet} />}
           {outcome.ok ? null : <StaleNotice errors={outcome.errors} hasEarlierResult={shown !== null} />}
           {comparison ? (
             <ComparisonView {...comparison} active={deferred.active} />
@@ -202,6 +218,7 @@ export function ProjectionPage({
           <ResultsRegion
             result={shown}
             ruleSet={ruleSet}
+            onPin={pin}
             compare={compare}
             scenarioLabel={deferred.b ? `Scenario ${deferred.active.toUpperCase()}` : undefined}
           />
@@ -229,6 +246,22 @@ function LinkNotice({ notices }: { notices: readonly string[] }) {
       <Button variant="link" size="sm" className="mt-1" onClick={() => setDismissed(true)}>
         Dismiss
       </Button>
+    </Callout>
+  );
+}
+
+/**
+ * Shown while the projection is pinned to a rule set older than the latest,
+ * usually because the link was made before newer rules were added. Points to
+ * the rules version card, which lists what differs.
+ */
+function PinnedRulesNotice({ pinned }: { pinned: RuleSet }) {
+  return (
+    <Callout tone="info" title={`Pinned to the CPF rules as at ${pinned.label}`}>
+      <p>
+        Newer rules, as at {CURRENT_RULE_SET.label}, are available.{' '}
+        <a href={`#${RULES_VERSION_ID}`}>See what differs, with sources</a>.
+      </p>
     </Callout>
   );
 }
@@ -319,10 +352,12 @@ const ResultsRegion = memo(function ResultsRegion({
   result,
   scenarioLabel,
   ruleSet,
+  onPin,
   compare,
 }: {
   result: ProjectionResult;
   ruleSet: RuleSet;
+  onPin: (id: string) => void;
   scenarioLabel?: string | undefined;
   compare?: { resultA: ProjectionResult; resultB: ProjectionResult } | undefined;
 }) {
@@ -350,6 +385,7 @@ const ResultsRegion = memo(function ResultsRegion({
       <CpfLifeCard result={result} />
       <Timeline result={result} ageInMonths={ageInMonths} onAgeChange={setScrubbed} />
       <AssumptionsPanel result={result} />
+      <RulesVersionCard pinned={ruleSet} onPin={onPin} />
       <ExportPanel result={result} ruleSet={ruleSet} scenarioLabel={scenarioLabel} />
     </section>
   );
