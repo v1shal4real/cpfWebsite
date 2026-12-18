@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
 import { currentMonth } from '@/lib/clock';
 import { ProjectionPage } from '@/pages/ProjectionPage';
@@ -26,7 +26,9 @@ function ProjectionApp() {
   // starts this month on the defaults. Read once, here: the clock is never
   // read in the engine.
   const link = useMemo(() => decodeScenariosUrl(window.location.search, { startMonth: currentMonth() }), []);
-  const ruleSet = ruleSetById(link.state.rulesAsAt);
+  // The page owns the pin; this copy keeps the header stamp and title in step when it changes.
+  const [rulesAsAt, setRulesAsAt] = useState(link.state.rulesAsAt);
+  const ruleSet = ruleSetById(rulesAsAt);
 
   // The served title carries the date as of the last build. A link has its
   // own start month and pinned rules, so match the stamp in the header.
@@ -48,6 +50,7 @@ function ProjectionApp() {
           startMonth={link.state.startMonth}
           initialScenarios={link.state.scenarios}
           rulesAsAt={link.state.rulesAsAt}
+          onRulesAsAtChange={setRulesAsAt}
           linkNotices={link.notices}
         />
       )}

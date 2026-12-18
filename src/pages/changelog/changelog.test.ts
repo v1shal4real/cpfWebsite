@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RULE_SETS, RULE_SET_2026, RULE_SET_2027, type RuleSet } from '@/rules';
-import { rulesChangelog } from './changelog';
+import { changedFigureCount, ruleSetDiff, rulesChangelog } from './changelog';
 
 const META = ['id', 'label', 'effectiveFrom', 'effectiveTo', 'verified'];
 
@@ -97,5 +97,26 @@ describe('rules changelog', () => {
         sourceId: 'basicHealthcareSum',
       },
     ]);
+  });
+});
+
+describe('diff between any two rule sets', () => {
+  it('is what the changelog lists for adjacent sets', () => {
+    const { groups, reconfirmed } = rulesChangelog([RULE_SET_2026, RULE_SET_2027])[0]!;
+    expect(ruleSetDiff(RULE_SET_2026, RULE_SET_2027)).toEqual({ groups, reconfirmed });
+  });
+
+  it('is empty for a set compared with itself', () => {
+    const diff = ruleSetDiff(RULE_SET_2027, RULE_SET_2027);
+    expect(diff).toEqual({ groups: [], reconfirmed: [] });
+    expect(changedFigureCount(diff)).toBe(0);
+  });
+
+  it('gives every changed figure a source, on the row or its group', () => {
+    const { groups } = ruleSetDiff(RULE_SET_2026, RULE_SET_2027);
+    expect(changedFigureCount({ groups, reconfirmed: [] })).toBeGreaterThan(0);
+    for (const group of groups) {
+      for (const row of group.rows) expect(row.sourceId ?? group.sourceId).toBeTruthy();
+    }
   });
 });
